@@ -1,0 +1,24 @@
+03:34:43 [App     ] OpenMVS x64 v2.3.0
+03:34:43 [App     ] Build date: Nov  4 2026, 15:12:42
+03:34:43 [App     ] CPU: AMD Ryzen 9 5900X 12-Core Processor             (24 cores)
+03:34:43 [App     ] RAM: 31.24GB Physical Memory 8.00GB Virtual Memory
+03:34:43 [App     ] OS: Linux 6.19.10-300.fc44.x86_64 (x86_64)
+03:34:43 [App     ] Disk: 759.25GB (1.86TB) space
+03:34:43 [App     ] SSE & AVX compatible CPU & OS detected
+03:34:43 [App     ] Command line: ReconstructMesh scene_dense.mvs -o scene_mesh_v2.ply -d 4 --target-face-num 900000 --remove-spurious 50
+03:34:44 [App     ] Scene loaded from interface format (893ms):
+	422 images (422 calibrated) with a total of 287.37 MPixels (0.68 MPixels/image)
+	194682 points, 0 vertices, 0 faces
+03:34:50 [App     ] Point-cloud 'scene_dense.ply' loaded: 18259192 points (6s368ms)
+03:36:24 [App     ] Delaunay tetrahedralization completed: 18259192 points -> 12759090 vertices, 80955043 (+120) cells, 161910146 (+180) faces (1m31s139ms)
+03:38:11 [App     ] Delaunay tetrahedras weighting completed: 80955163 cells, 161910326 faces (1m46s777ms)
+03:41:00 [App     ] Delaunay tetrahedras graph-cut completed (1.73393e+07 flow): 7767246 vertices, 15540325 faces (2m49s645ms)
+03:41:06 [App     ] Mesh reconstruction completed: 7784029 vertices, 15540325 faces (6m15s885ms)
+03:43:07 [App     ] Cleaned mesh: 441233 vertices, 882899 faces (2m1s214ms)
+03:43:10 [App     ] Cleaned mesh: 441239 vertices, 882942 faces (2s66ms)
+03:43:10 [App     ] Cleaned mesh: 441239 vertices, 882942 faces (878ms)
+03:43:11 [App     ] Mesh saved: 441239 vertices, 882942 faces (72ms)
+03:43:11 [App     ] MEMORYINFO: {
+03:43:11 [App     ] 	VmPeak:	39885924 kB
+03:43:11 [App     ] 	VmSize:	39885924 kB
+03:43:11 [App     ] } ENDINFO

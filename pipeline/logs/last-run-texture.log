@@ -1,0 +1,604 @@
+04:27:01 [App     ] OpenMVS x64 v2.3.0
+04:27:01 [App     ] Build date: Nov  4 2026, 15:12:42
+04:27:01 [App     ] CPU: AMD Ryzen 9 5900X 12-Core Processor             (24 cores)
+04:27:01 [App     ] RAM: 31.24GB Physical Memory 8.00GB Virtual Memory
+04:27:01 [App     ] OS: Linux 6.19.10-300.fc44.x86_64 (x86_64)
+04:27:01 [App     ] Disk: 758.83GB (1.86TB) space
+04:27:01 [App     ] SSE & AVX compatible CPU & OS detected
+04:27:01 [App     ] Command line: TextureMesh -i scene_dense.mvs -m scene_mesh_v2.ply -o scene_textured_v2.ply --resolution-level 1
+04:27:01 [App     ] Camera model loaded: platform 0; camera  0; f 0.921x0.921; poses 1
+04:27:01 [App     ] Camera model loaded: platform 1; camera  0; f 0.919x0.919; poses 1
+04:27:01 [App     ] Camera model loaded: platform 2; camera  0; f 0.912x0.912; poses 1
+04:27:01 [App     ] Camera model loaded: platform 3; camera  0; f 0.909x0.909; poses 1
+04:27:01 [App     ] Camera model loaded: platform 4; camera  0; f 0.906x0.906; poses 1
+04:27:01 [App     ] Camera model loaded: platform 5; camera  0; f 0.898x0.898; poses 1
+04:27:01 [App     ] Camera model loaded: platform 6; camera  0; f 0.895x0.895; poses 1
+04:27:01 [App     ] Camera model loaded: platform 7; camera  0; f 0.891x0.891; poses 1
+04:27:01 [App     ] Camera model loaded: platform 8; camera  0; f 0.887x0.887; poses 1
+04:27:01 [App     ] Camera model loaded: platform 9; camera  0; f 0.888x0.888; poses 1
+04:27:01 [App     ] Camera model loaded: platform 10; camera  0; f 0.890x0.890; poses 1
+04:27:01 [App     ] Camera model loaded: platform 11; camera  0; f 0.895x0.895; poses 1
+04:27:01 [App     ] Camera model loaded: platform 12; camera  0; f 0.896x0.896; poses 1
+04:27:01 [App     ] Camera model loaded: platform 13; camera  0; f 0.905x0.905; poses 1
+04:27:01 [App     ] Camera model loaded: platform 14; camera  0; f 0.874x0.874; poses 1
+04:27:01 [App     ] Camera model loaded: platform 15; camera  0; f 0.883x0.883; poses 1
+04:27:01 [App     ] Camera model loaded: platform 16; camera  0; f 0.891x0.891; poses 1
+04:27:01 [App     ] Camera model loaded: platform 17; camera  0; f 0.882x0.882; poses 1
+04:27:01 [App     ] Camera model loaded: platform 18; camera  0; f 0.884x0.884; poses 1
+04:27:01 [App     ] Camera model loaded: platform 19; camera  0; f 0.873x0.873; poses 1
+04:27:01 [App     ] Camera model loaded: platform 20; camera  0; f 0.865x0.865; poses 1
+04:27:01 [App     ] Camera model loaded: platform 21; camera  0; f 0.878x0.878; poses 1
+04:27:01 [App     ] Camera model loaded: platform 22; camera  0; f 0.888x0.888; poses 1
+04:27:01 [App     ] Camera model loaded: platform 23; camera  0; f 0.878x0.878; poses 1
+04:27:01 [App     ] Camera model loaded: platform 24; camera  0; f 0.882x0.882; poses 1
+04:27:01 [App     ] Camera model loaded: platform 25; camera  0; f 0.874x0.874; poses 1
+04:27:01 [App     ] Camera model loaded: platform 26; camera  0; f 0.867x0.867; poses 1
+04:27:01 [App     ] Camera model loaded: platform 27; camera  0; f 0.907x0.907; poses 1
+04:27:01 [App     ] Camera model loaded: platform 28; camera  0; f 0.879x0.879; poses 1
+04:27:01 [App     ] Camera model loaded: platform 29; camera  0; f 0.906x0.906; poses 1
+04:27:01 [App     ] Camera model loaded: platform 30; camera  0; f 0.878x0.878; poses 1
+04:27:01 [App     ] Camera model loaded: platform 31; camera  0; f 0.886x0.886; poses 1
+04:27:01 [App     ] Camera model loaded: platform 32; camera  0; f 0.902x0.902; poses 1
+04:27:01 [App     ] Camera model loaded: platform 33; camera  0; f 0.912x0.912; poses 1
+04:27:01 [App     ] Camera model loaded: platform 34; camera  0; f 0.915x0.915; poses 1
+04:27:01 [App     ] Camera model loaded: platform 35; camera  0; f 0.918x0.918; poses 1
+04:27:01 [App     ] Camera model loaded: platform 36; camera  0; f 0.922x0.922; poses 1
+04:27:01 [App     ] Camera model loaded: platform 37; camera  0; f 0.928x0.928; poses 1
+04:27:01 [App     ] Camera model loaded: platform 38; camera  0; f 0.936x0.936; poses 1
+04:27:01 [App     ] Camera model loaded: platform 39; camera  0; f 0.929x0.929; poses 1
+04:27:01 [App     ] Camera model loaded: platform 40; camera  0; f 0.921x0.921; poses 1
+04:27:01 [App     ] Camera model loaded: platform 41; camera  0; f 0.919x0.919; poses 1
+04:27:01 [App     ] Camera model loaded: platform 42; camera  0; f 0.915x0.915; poses 1
+04:27:01 [App     ] Camera model loaded: platform 43; camera  0; f 0.916x0.916; poses 1
+04:27:01 [App     ] Camera model loaded: platform 44; camera  0; f 0.917x0.917; poses 1
+04:27:01 [App     ] Camera model loaded: platform 45; camera  0; f 0.916x0.916; poses 1
+04:27:01 [App     ] Camera model loaded: platform 46; camera  0; f 0.917x0.917; poses 1
+04:27:01 [App     ] Camera model loaded: platform 47; camera  0; f 0.915x0.915; poses 1
+04:27:01 [App     ] Camera model loaded: platform 48; camera  0; f 0.914x0.914; poses 1
+04:27:01 [App     ] Camera model loaded: platform 49; camera  0; f 0.920x0.920; poses 1
+04:27:01 [App     ] Camera model loaded: platform 50; camera  0; f 0.920x0.920; poses 1
+04:27:01 [App     ] Camera model loaded: platform 51; camera  0; f 0.918x0.918; poses 1
+04:27:01 [App     ] Camera model loaded: platform 52; camera  0; f 0.916x0.916; poses 1
+04:27:01 [App     ] Camera model loaded: platform 53; camera  0; f 0.912x0.912; poses 1
+04:27:01 [App     ] Camera model loaded: platform 54; camera  0; f 0.909x0.909; poses 1
+04:27:01 [App     ] Camera model loaded: platform 55; camera  0; f 0.908x0.908; poses 1
+04:27:01 [App     ] Camera model loaded: platform 56; camera  0; f 0.914x0.914; poses 1
+04:27:01 [App     ] Camera model loaded: platform 57; camera  0; f 0.918x0.918; poses 1
+04:27:01 [App     ] Camera model loaded: platform 58; camera  0; f 0.921x0.921; poses 1
+04:27:01 [App     ] Camera model loaded: platform 59; camera  0; f 0.920x0.920; poses 1
+04:27:01 [App     ] Camera model loaded: platform 60; camera  0; f 0.915x0.915; poses 1
+04:27:01 [App     ] Camera model loaded: platform 61; camera  0; f 0.912x0.912; poses 1
+04:27:01 [App     ] Camera model loaded: platform 62; camera  0; f 0.911x0.911; poses 1
+04:27:01 [App     ] Camera model loaded: platform 63; camera  0; f 0.909x0.909; poses 1
+04:27:01 [App     ] Camera model loaded: platform 64; camera  0; f 0.913x0.913; poses 1
+04:27:01 [App     ] Camera model loaded: platform 65; camera  0; f 0.916x0.916; poses 1
+04:27:01 [App     ] Camera model loaded: platform 66; camera  0; f 0.910x0.910; poses 1
+04:27:01 [App     ] Camera model loaded: platform 67; camera  0; f 0.904x0.904; poses 1
+04:27:01 [App     ] Camera model loaded: platform 68; camera  0; f 0.910x0.910; poses 1
+04:27:01 [App     ] Camera model loaded: platform 69; camera  0; f 0.912x0.912; poses 1
+04:27:01 [App     ] Camera model loaded: platform 70; camera  0; f 0.899x0.899; poses 1
+04:27:01 [App     ] Camera model loaded: platform 71; camera  0; f 0.914x0.914; poses 1
+04:27:01 [App     ] Camera model loaded: platform 72; camera  0; f 0.914x0.914; poses 1
+04:27:01 [App     ] Camera model loaded: platform 73; camera  0; f 0.914x0.914; poses 1
+04:27:01 [App     ] Camera model loaded: platform 74; camera  0; f 0.916x0.916; poses 1
+04:27:01 [App     ] Camera model loaded: platform 75; camera  0; f 0.907x0.907; poses 1
+04:27:01 [App     ] Camera model loaded: platform 76; camera  0; f 0.917x0.917; poses 1
+04:27:01 [App     ] Camera model loaded: platform 77; camera  0; f 0.896x0.896; poses 1
+04:27:01 [App     ] Camera model loaded: platform 78; camera  0; f 0.907x0.907; poses 1
+04:27:01 [App     ] Camera model loaded: platform 79; camera  0; f 0.902x0.902; poses 1
+04:27:01 [App     ] Camera model loaded: platform 80; camera  0; f 0.899x0.899; poses 1
+04:27:01 [App     ] Camera model loaded: platform 81; camera  0; f 0.901x0.901; poses 1
+04:27:01 [App     ] Camera model loaded: platform 82; camera  0; f 0.901x0.901; poses 1
+04:27:01 [App     ] Camera model loaded: platform 83; camera  0; f 0.908x0.908; poses 1
+04:27:01 [App     ] Camera model loaded: platform 84; camera  0; f 0.913x0.913; poses 1
+04:27:01 [App     ] Camera model loaded: platform 85; camera  0; f 0.912x0.912; poses 1
+04:27:01 [App     ] Camera model loaded: platform 86; camera  0; f 0.909x0.909; poses 1
+04:27:01 [App     ] Camera model loaded: platform 87; camera  0; f 0.902x0.902; poses 1
+04:27:01 [App     ] Camera model loaded: platform 88; camera  0; f 0.909x0.909; poses 1
+04:27:01 [App     ] Camera model loaded: platform 89; camera  0; f 0.907x0.907; poses 1
+04:27:01 [App     ] Camera model loaded: platform 90; camera  0; f 0.917x0.917; poses 1
+04:27:01 [App     ] Camera model loaded: platform 91; camera  0; f 0.918x0.918; poses 1
+04:27:01 [App     ] Camera model loaded: platform 92; camera  0; f 0.913x0.913; poses 1
+04:27:01 [App     ] Camera model loaded: platform 93; camera  0; f 0.917x0.917; poses 1
+04:27:01 [App     ] Camera model loaded: platform 94; camera  0; f 0.916x0.916; poses 1
+04:27:01 [App     ] Camera model loaded: platform 95; camera  0; f 0.917x0.917; poses 1
+04:27:01 [App     ] Camera model loaded: platform 96; camera  0; f 0.917x0.917; poses 1
+04:27:01 [App     ] Camera model loaded: platform 97; camera  0; f 0.918x0.918; poses 1
+04:27:01 [App     ] Camera model loaded: platform 98; camera  0; f 0.917x0.917; poses 1
+04:27:01 [App     ] Camera model loaded: platform 99; camera  0; f 0.907x0.907; poses 1
+04:27:01 [App     ] Camera model loaded: platform 100; camera  0; f 0.906x0.906; poses 1
+04:27:01 [App     ] Camera model loaded: platform 101; camera  0; f 0.906x0.906; poses 1
+04:27:01 [App     ] Camera model loaded: platform 102; camera  0; f 0.907x0.907; poses 1
+04:27:01 [App     ] Camera model loaded: platform 103; camera  0; f 0.906x0.906; poses 1
+04:27:01 [App     ] Camera model loaded: platform 104; camera  0; f 0.905x0.905; poses 1
+04:27:01 [App     ] Camera model loaded: platform 105; camera  0; f 0.906x0.906; poses 1
+04:27:01 [App     ] Camera model loaded: platform 106; camera  0; f 0.904x0.904; poses 1
+04:27:01 [App     ] Camera model loaded: platform 107; camera  0; f 0.903x0.903; poses 1
+04:27:01 [App     ] Camera model loaded: platform 108; camera  0; f 0.904x0.904; poses 1
+04:27:01 [App     ] Camera model loaded: platform 109; camera  0; f 0.916x0.916; poses 1
+04:27:01 [App     ] Camera model loaded: platform 110; camera  0; f 0.917x0.917; poses 1
+04:27:01 [App     ] Camera model loaded: platform 111; camera  0; f 0.917x0.917; poses 1
+04:27:01 [App     ] Camera model loaded: platform 112; camera  0; f 0.916x0.916; poses 1
+04:27:01 [App     ] Camera model loaded: platform 113; camera  0; f 0.918x0.918; poses 1
+04:27:01 [App     ] Camera model loaded: platform 114; camera  0; f 0.917x0.917; poses 1
+04:27:01 [App     ] Camera model loaded: platform 115; camera  0; f 0.915x0.915; poses 1
+04:27:01 [App     ] Camera model loaded: platform 116; camera  0; f 0.917x0.917; poses 1
+04:27:01 [App     ] Camera model loaded: platform 117; camera  0; f 0.914x0.914; poses 1
+04:27:01 [App     ] Camera model loaded: platform 118; camera  0; f 0.913x0.913; poses 1
+04:27:01 [App     ] Camera model loaded: platform 119; camera  0; f 0.916x0.916; poses 1
+04:27:01 [App     ] Camera model loaded: platform 120; camera  0; f 0.916x0.916; poses 1
+04:27:01 [App     ] Camera model loaded: platform 121; camera  0; f 0.920x0.920; poses 1
+04:27:01 [App     ] Camera model loaded: platform 122; camera  0; f 0.921x0.921; poses 1
+04:27:01 [App     ] Camera model loaded: platform 123; camera  0; f 0.921x0.921; poses 1
+04:27:01 [App     ] Camera model loaded: platform 124; camera  0; f 0.923x0.923; poses 1
+04:27:01 [App     ] Camera model loaded: platform 125; camera  0; f 0.922x0.922; poses 1
+04:27:01 [App     ] Camera model loaded: platform 126; camera  0; f 0.922x0.922; poses 1
+04:27:01 [App     ] Camera model loaded: platform 127; camera  0; f 0.924x0.924; poses 1
+04:27:01 [App     ] Camera model loaded: platform 128; camera  0; f 0.928x0.928; poses 1
+04:27:01 [App     ] Camera model loaded: platform 129; camera  0; f 0.934x0.934; poses 1
+04:27:01 [App     ] Camera model loaded: platform 130; camera  0; f 0.953x0.953; poses 1
+04:27:01 [App     ] Camera model loaded: platform 131; camera  0; f 0.914x0.914; poses 1
+04:27:01 [App     ] Camera model loaded: platform 132; camera  0; f 0.897x0.897; poses 1
+04:27:01 [App     ] Camera model loaded: platform 133; camera  0; f 0.896x0.896; poses 1
+04:27:01 [App     ] Camera model loaded: platform 134; camera  0; f 0.893x0.893; poses 1
+04:27:01 [App     ] Camera model loaded: platform 135; camera  0; f 0.885x0.885; poses 1
+04:27:01 [App     ] Camera model loaded: platform 136; camera  0; f 0.917x0.917; poses 1
+04:27:01 [App     ] Camera model loaded: platform 137; camera  0; f 0.919x0.919; poses 1
+04:27:01 [App     ] Camera model loaded: platform 138; camera  0; f 0.932x0.932; poses 1
+04:27:01 [App     ] Camera model loaded: platform 139; camera  0; f 0.922x0.922; poses 1
+04:27:01 [App     ] Camera model loaded: platform 140; camera  0; f 0.918x0.918; poses 1
+04:27:01 [App     ] Camera model loaded: platform 141; camera  0; f 0.915x0.915; poses 1
+04:27:01 [App     ] Camera model loaded: platform 142; camera  0; f 0.911x0.911; poses 1
+04:27:01 [App     ] Camera model loaded: platform 143; camera  0; f 0.906x0.906; poses 1
+04:27:01 [App     ] Camera model loaded: platform 144; camera  0; f 0.900x0.900; poses 1
+04:27:01 [App     ] Camera model loaded: platform 145; camera  0; f 0.905x0.905; poses 1
+04:27:01 [App     ] Camera model loaded: platform 146; camera  0; f 0.901x0.901; poses 1
+04:27:01 [App     ] Camera model loaded: platform 147; camera  0; f 0.895x0.895; poses 1
+04:27:01 [App     ] Camera model loaded: platform 148; camera  0; f 0.888x0.888; poses 1
+04:27:01 [App     ] Camera model loaded: platform 149; camera  0; f 0.902x0.902; poses 1
+04:27:01 [App     ] Camera model loaded: platform 150; camera  0; f 0.916x0.916; poses 1
+04:27:01 [App     ] Camera model loaded: platform 151; camera  0; f 0.922x0.922; poses 1
+04:27:01 [App     ] Camera model loaded: platform 152; camera  0; f 0.920x0.920; poses 1
+04:27:01 [App     ] Camera model loaded: platform 153; camera  0; f 0.921x0.921; poses 1
+04:27:01 [App     ] Camera model loaded: platform 154; camera  0; f 0.921x0.921; poses 1
+04:27:01 [App     ] Camera model loaded: platform 155; camera  0; f 0.920x0.920; poses 1
+04:27:01 [App     ] Camera model loaded: platform 156; camera  0; f 0.920x0.920; poses 1
+04:27:01 [App     ] Camera model loaded: platform 157; camera  0; f 0.920x0.920; poses 1
+04:27:01 [App     ] Camera model loaded: platform 158; camera  0; f 0.920x0.920; poses 1
+04:27:01 [App     ] Camera model loaded: platform 159; camera  0; f 0.923x0.923; poses 1
+04:27:01 [App     ] Camera model loaded: platform 160; camera  0; f 0.921x0.921; poses 1
+04:27:01 [App     ] Camera model loaded: platform 161; camera  0; f 0.913x0.913; poses 1
+04:27:01 [App     ] Camera model loaded: platform 162; camera  0; f 0.905x0.905; poses 1
+04:27:01 [App     ] Camera model loaded: platform 163; camera  0; f 0.918x0.918; poses 1
+04:27:01 [App     ] Camera model loaded: platform 164; camera  0; f 0.919x0.919; poses 1
+04:27:01 [App     ] Camera model loaded: platform 165; camera  0; f 0.918x0.918; poses 1
+04:27:01 [App     ] Camera model loaded: platform 166; camera  0; f 0.922x0.922; poses 1
+04:27:01 [App     ] Camera model loaded: platform 167; camera  0; f 0.925x0.925; poses 1
+04:27:01 [App     ] Camera model loaded: platform 168; camera  0; f 0.923x0.923; poses 1
+04:27:01 [App     ] Camera model loaded: platform 169; camera  0; f 0.921x0.921; poses 1
+04:27:01 [App     ] Camera model loaded: platform 170; camera  0; f 0.917x0.917; poses 1
+04:27:01 [App     ] Camera model loaded: platform 171; camera  0; f 0.916x0.916; poses 1
+04:27:01 [App     ] Camera model loaded: platform 172; camera  0; f 0.916x0.916; poses 1
+04:27:01 [App     ] Camera model loaded: platform 173; camera  0; f 0.914x0.914; poses 1
+04:27:01 [App     ] Camera model loaded: platform 174; camera  0; f 0.882x0.882; poses 1
+04:27:01 [App     ] Camera model loaded: platform 175; camera  0; f 0.877x0.877; poses 1
+04:27:01 [App     ] Camera model loaded: platform 176; camera  0; f 0.879x0.879; poses 1
+04:27:01 [App     ] Camera model loaded: platform 177; camera  0; f 0.870x0.870; poses 1
+04:27:01 [App     ] Camera model loaded: platform 178; camera  0; f 0.886x0.886; poses 1
+04:27:01 [App     ] Camera model loaded: platform 179; camera  0; f 0.891x0.891; poses 1
+04:27:01 [App     ] Camera model loaded: platform 180; camera  0; f 0.897x0.897; poses 1
+04:27:01 [App     ] Camera model loaded: platform 181; camera  0; f 0.888x0.888; poses 1
+04:27:01 [App     ] Camera model loaded: platform 182; camera  0; f 0.942x0.942; poses 1
+04:27:01 [App     ] Camera model loaded: platform 183; camera  0; f 0.877x0.877; poses 1
+04:27:01 [App     ] Camera model loaded: platform 184; camera  0; f 0.883x0.883; poses 1
+04:27:01 [App     ] Camera model loaded: platform 185; camera  0; f 0.887x0.887; poses 1
+04:27:01 [App     ] Camera model loaded: platform 186; camera  0; f 0.896x0.896; poses 1
+04:27:01 [App     ] Camera model loaded: platform 187; camera  0; f 0.901x0.901; poses 1
+04:27:01 [App     ] Camera model loaded: platform 188; camera  0; f 0.906x0.906; poses 1
+04:27:01 [App     ] Camera model loaded: platform 189; camera  0; f 0.908x0.908; poses 1
+04:27:01 [App     ] Camera model loaded: platform 190; camera  0; f 0.903x0.903; poses 1
+04:27:01 [App     ] Camera model loaded: platform 191; camera  0; f 0.897x0.897; poses 1
+04:27:01 [App     ] Camera model loaded: platform 192; camera  0; f 0.910x0.910; poses 1
+04:27:01 [App     ] Camera model loaded: platform 193; camera  0; f 0.905x0.905; poses 1
+04:27:01 [App     ] Camera model loaded: platform 194; camera  0; f 0.920x0.920; poses 1
+04:27:01 [App     ] Camera model loaded: platform 195; camera  0; f 0.911x0.911; poses 1
+04:27:01 [App     ] Camera model loaded: platform 196; camera  0; f 0.908x0.908; poses 1
+04:27:01 [App     ] Camera model loaded: platform 197; camera  0; f 0.909x0.909; poses 1
+04:27:01 [App     ] Camera model loaded: platform 198; camera  0; f 0.908x0.908; poses 1
+04:27:01 [App     ] Camera model loaded: platform 199; camera  0; f 0.909x0.909; poses 1
+04:27:01 [App     ] Camera model loaded: platform 200; camera  0; f 0.912x0.912; poses 1
+04:27:01 [App     ] Camera model loaded: platform 201; camera  0; f 0.913x0.913; poses 1
+04:27:01 [App     ] Camera model loaded: platform 202; camera  0; f 0.912x0.912; poses 1
+04:27:01 [App     ] Camera model loaded: platform 203; camera  0; f 0.910x0.910; poses 1
+04:27:01 [App     ] Camera model loaded: platform 204; camera  0; f 0.916x0.916; poses 1
+04:27:01 [App     ] Camera model loaded: platform 205; camera  0; f 0.916x0.916; poses 1
+04:27:01 [App     ] Camera model loaded: platform 206; camera  0; f 0.915x0.915; poses 1
+04:27:01 [App     ] Camera model loaded: platform 207; camera  0; f 0.924x0.924; poses 1
+04:27:01 [App     ] Camera model loaded: platform 208; camera  0; f 0.923x0.923; poses 1
+04:27:01 [App     ] Camera model loaded: platform 209; camera  0; f 0.928x0.928; poses 1
+04:27:01 [App     ] Camera model loaded: platform 210; camera  0; f 0.915x0.915; poses 1
+04:27:01 [App     ] Camera model loaded: platform 211; camera  0; f 0.897x0.897; poses 1
+04:27:01 [App     ] Camera model loaded: platform 212; camera  0; f 0.888x0.888; poses 1
+04:27:01 [App     ] Camera model loaded: platform 213; camera  0; f 0.890x0.890; poses 1
+04:27:01 [App     ] Camera model loaded: platform 214; camera  0; f 0.892x0.892; poses 1
+04:27:01 [App     ] Camera model loaded: platform 215; camera  0; f 0.903x0.903; poses 1
+04:27:01 [App     ] Camera model loaded: platform 216; camera  0; f 0.893x0.893; poses 1
+04:27:01 [App     ] Camera model loaded: platform 217; camera  0; f 0.889x0.889; poses 1
+04:27:01 [App     ] Camera model loaded: platform 218; camera  0; f 0.885x0.885; poses 1
+04:27:01 [App     ] Camera model loaded: platform 219; camera  0; f 0.885x0.885; poses 1
+04:27:01 [App     ] Camera model loaded: platform 220; camera  0; f 0.890x0.890; poses 1
+04:27:01 [App     ] Camera model loaded: platform 221; camera  0; f 0.896x0.896; poses 1
+04:27:01 [App     ] Camera model loaded: platform 222; camera  0; f 0.923x0.923; poses 1
+04:27:01 [App     ] Camera model loaded: platform 223; camera  0; f 0.924x0.924; poses 1
+04:27:01 [App     ] Camera model loaded: platform 224; camera  0; f 0.917x0.917; poses 1
+04:27:01 [App     ] Camera model loaded: platform 225; camera  0; f 0.915x0.915; poses 1
+04:27:01 [App     ] Camera model loaded: platform 226; camera  0; f 0.915x0.915; poses 1
+04:27:01 [App     ] Camera model loaded: platform 227; camera  0; f 0.917x0.917; poses 1
+04:27:01 [App     ] Camera model loaded: platform 228; camera  0; f 0.921x0.921; poses 1
+04:27:01 [App     ] Camera model loaded: platform 229; camera  0; f 0.910x0.910; poses 1
+04:27:01 [App     ] Camera model loaded: platform 230; camera  0; f 0.907x0.907; poses 1
+04:27:01 [App     ] Camera model loaded: platform 231; camera  0; f 0.905x0.905; poses 1
+04:27:01 [App     ] Camera model loaded: platform 232; camera  0; f 0.900x0.900; poses 1
+04:27:01 [App     ] Camera model loaded: platform 233; camera  0; f 0.897x0.897; poses 1
+04:27:01 [App     ] Camera model loaded: platform 234; camera  0; f 0.897x0.897; poses 1
+04:27:01 [App     ] Camera model loaded: platform 235; camera  0; f 0.903x0.903; poses 1
+04:27:01 [App     ] Camera model loaded: platform 236; camera  0; f 0.906x0.906; poses 1
+04:27:01 [App     ] Camera model loaded: platform 237; camera  0; f 0.905x0.905; poses 1
+04:27:01 [App     ] Camera model loaded: platform 238; camera  0; f 0.905x0.905; poses 1
+04:27:01 [App     ] Camera model loaded: platform 239; camera  0; f 0.911x0.911; poses 1
+04:27:01 [App     ] Camera model loaded: platform 240; camera  0; f 0.912x0.912; poses 1
+04:27:01 [App     ] Camera model loaded: platform 241; camera  0; f 0.918x0.918; poses 1
+04:27:01 [App     ] Camera model loaded: platform 242; camera  0; f 0.912x0.912; poses 1
+04:27:01 [App     ] Camera model loaded: platform 243; camera  0; f 0.908x0.908; poses 1
+04:27:01 [App     ] Camera model loaded: platform 244; camera  0; f 0.908x0.908; poses 1
+04:27:01 [App     ] Camera model loaded: platform 245; camera  0; f 0.906x0.906; poses 1
+04:27:01 [App     ] Camera model loaded: platform 246; camera  0; f 0.906x0.906; poses 1
+04:27:01 [App     ] Camera model loaded: platform 247; camera  0; f 0.907x0.907; poses 1
+04:27:01 [App     ] Camera model loaded: platform 248; camera  0; f 0.906x0.906; poses 1
+04:27:01 [App     ] Camera model loaded: platform 249; camera  0; f 0.896x0.896; poses 1
+04:27:01 [App     ] Camera model loaded: platform 250; camera  0; f 0.900x0.900; poses 1
+04:27:01 [App     ] Camera model loaded: platform 251; camera  0; f 0.902x0.902; poses 1
+04:27:01 [App     ] Camera model loaded: platform 252; camera  0; f 0.898x0.898; poses 1
+04:27:01 [App     ] Camera model loaded: platform 253; camera  0; f 0.899x0.899; poses 1
+04:27:01 [App     ] Camera model loaded: platform 254; camera  0; f 0.900x0.900; poses 1
+04:27:01 [App     ] Camera model loaded: platform 255; camera  0; f 0.900x0.900; poses 1
+04:27:01 [App     ] Camera model loaded: platform 256; camera  0; f 0.900x0.900; poses 1
+04:27:01 [App     ] Camera model loaded: platform 257; camera  0; f 0.914x0.914; poses 1
+04:27:01 [App     ] Camera model loaded: platform 258; camera  0; f 0.893x0.893; poses 1
+04:27:01 [App     ] Camera model loaded: platform 259; camera  0; f 0.900x0.900; poses 1
+04:27:01 [App     ] Camera model loaded: platform 260; camera  0; f 0.901x0.901; poses 1
+04:27:01 [App     ] Camera model loaded: platform 261; camera  0; f 0.903x0.903; poses 1
+04:27:01 [App     ] Camera model loaded: platform 262; camera  0; f 0.905x0.905; poses 1
+04:27:01 [App     ] Camera model loaded: platform 263; camera  0; f 0.905x0.905; poses 1
+04:27:01 [App     ] Camera model loaded: platform 264; camera  0; f 0.904x0.904; poses 1
+04:27:01 [App     ] Camera model loaded: platform 265; camera  0; f 0.906x0.906; poses 1
+04:27:01 [App     ] Camera model loaded: platform 266; camera  0; f 0.912x0.912; poses 1
+04:27:01 [App     ] Camera model loaded: platform 267; camera  0; f 0.913x0.913; poses 1
+04:27:01 [App     ] Camera model loaded: platform 268; camera  0; f 0.915x0.915; poses 1
+04:27:01 [App     ] Camera model loaded: platform 269; camera  0; f 0.913x0.913; poses 1
+04:27:01 [App     ] Camera model loaded: platform 270; camera  0; f 0.915x0.915; poses 1
+04:27:01 [App     ] Camera model loaded: platform 271; camera  0; f 0.926x0.926; poses 1
+04:27:01 [App     ] Camera model loaded: platform 272; camera  0; f 0.924x0.924; poses 1
+04:27:01 [App     ] Camera model loaded: platform 273; camera  0; f 0.909x0.909; poses 1
+04:27:01 [App     ] Camera model loaded: platform 274; camera  0; f 0.905x0.905; poses 1
+04:27:01 [App     ] Camera model loaded: platform 275; camera  0; f 0.907x0.907; poses 1
+04:27:01 [App     ] Camera model loaded: platform 276; camera  0; f 0.903x0.903; poses 1
+04:27:01 [App     ] Camera model loaded: platform 277; camera  0; f 0.903x0.903; poses 1
+04:27:01 [App     ] Camera model loaded: platform 278; camera  0; f 0.905x0.905; poses 1
+04:27:01 [App     ] Camera model loaded: platform 279; camera  0; f 0.923x0.923; poses 1
+04:27:01 [App     ] Camera model loaded: platform 280; camera  0; f 0.872x0.872; poses 1
+04:27:01 [App     ] Camera model loaded: platform 281; camera  0; f 0.880x0.880; poses 1
+04:27:01 [App     ] Camera model loaded: platform 282; camera  0; f 0.898x0.898; poses 1
+04:27:01 [App     ] Camera model loaded: platform 283; camera  0; f 0.890x0.890; poses 1
+04:27:01 [App     ] Camera model loaded: platform 284; camera  0; f 0.888x0.888; poses 1
+04:27:01 [App     ] Camera model loaded: platform 285; camera  0; f 0.887x0.887; poses 1
+04:27:01 [App     ] Camera model loaded: platform 286; camera  0; f 0.887x0.887; poses 1
+04:27:01 [App     ] Camera model loaded: platform 287; camera  0; f 0.909x0.909; poses 1
+04:27:01 [App     ] Camera model loaded: platform 288; camera  0; f 0.902x0.902; poses 1
+04:27:01 [App     ] Camera model loaded: platform 289; camera  0; f 0.890x0.890; poses 1
+04:27:01 [App     ] Camera model loaded: platform 290; camera  0; f 0.888x0.888; poses 1
+04:27:01 [App     ] Camera model loaded: platform 291; camera  0; f 0.912x0.912; poses 1
+04:27:01 [App     ] Camera model loaded: platform 292; camera  0; f 0.916x0.916; poses 1
+04:27:01 [App     ] Camera model loaded: platform 293; camera  0; f 0.926x0.926; poses 1
+04:27:01 [App     ] Camera model loaded: platform 294; camera  0; f 0.932x0.932; poses 1
+04:27:01 [App     ] Camera model loaded: platform 295; camera  0; f 0.889x0.889; poses 1
+04:27:01 [App     ] Camera model loaded: platform 296; camera  0; f 0.892x0.892; poses 1
+04:27:01 [App     ] Camera model loaded: platform 297; camera  0; f 0.894x0.894; poses 1
+04:27:01 [App     ] Camera model loaded: platform 298; camera  0; f 0.902x0.902; poses 1
+04:27:01 [App     ] Camera model loaded: platform 299; camera  0; f 0.913x0.913; poses 1
+04:27:01 [App     ] Camera model loaded: platform 300; camera  0; f 0.902x0.902; poses 1
+04:27:01 [App     ] Camera model loaded: platform 301; camera  0; f 0.910x0.910; poses 1
+04:27:01 [App     ] Camera model loaded: platform 302; camera  0; f 0.912x0.912; poses 1
+04:27:01 [App     ] Camera model loaded: platform 303; camera  0; f 0.911x0.911; poses 1
+04:27:01 [App     ] Camera model loaded: platform 304; camera  0; f 0.913x0.913; poses 1
+04:27:01 [App     ] Camera model loaded: platform 305; camera  0; f 0.915x0.915; poses 1
+04:27:01 [App     ] Camera model loaded: platform 306; camera  0; f 0.919x0.919; poses 1
+04:27:01 [App     ] Camera model loaded: platform 307; camera  0; f 0.915x0.915; poses 1
+04:27:01 [App     ] Camera model loaded: platform 308; camera  0; f 0.913x0.913; poses 1
+04:27:01 [App     ] Camera model loaded: platform 309; camera  0; f 0.915x0.915; poses 1
+04:27:01 [App     ] Camera model loaded: platform 310; camera  0; f 0.914x0.914; poses 1
+04:27:01 [App     ] Camera model loaded: platform 311; camera  0; f 0.910x0.910; poses 1
+04:27:01 [App     ] Camera model loaded: platform 312; camera  0; f 0.905x0.905; poses 1
+04:27:01 [App     ] Camera model loaded: platform 313; camera  0; f 0.911x0.911; poses 1
+04:27:01 [App     ] Camera model loaded: platform 314; camera  0; f 0.882x0.882; poses 1
+04:27:01 [App     ] Camera model loaded: platform 315; camera  0; f 0.908x0.908; poses 1
+04:27:01 [App     ] Camera model loaded: platform 316; camera  0; f 0.904x0.904; poses 1
+04:27:01 [App     ] Camera model loaded: platform 317; camera  0; f 0.901x0.901; poses 1
+04:27:01 [App     ] Camera model loaded: platform 318; camera  0; f 0.902x0.902; poses 1
+04:27:01 [App     ] Camera model loaded: platform 319; camera  0; f 0.916x0.916; poses 1
+04:27:01 [App     ] Camera model loaded: platform 320; camera  0; f 0.902x0.902; poses 1
+04:27:01 [App     ] Camera model loaded: platform 321; camera  0; f 0.898x0.898; poses 1
+04:27:01 [App     ] Camera model loaded: platform 322; camera  0; f 0.892x0.892; poses 1
+04:27:01 [App     ] Camera model loaded: platform 323; camera  0; f 0.906x0.906; poses 1
+04:27:01 [App     ] Camera model loaded: platform 324; camera  0; f 0.905x0.905; poses 1
+04:27:01 [App     ] Camera model loaded: platform 325; camera  0; f 0.907x0.907; poses 1
+04:27:01 [App     ] Camera model loaded: platform 326; camera  0; f 0.909x0.909; poses 1
+04:27:01 [App     ] Camera model loaded: platform 327; camera  0; f 0.907x0.907; poses 1
+04:27:01 [App     ] Camera model loaded: platform 328; camera  0; f 0.904x0.904; poses 1
+04:27:01 [App     ] Camera model loaded: platform 329; camera  0; f 0.903x0.903; poses 1
+04:27:01 [App     ] Camera model loaded: platform 330; camera  0; f 0.902x0.902; poses 1
+04:27:01 [App     ] Camera model loaded: platform 331; camera  0; f 0.886x0.886; poses 1
+04:27:01 [App     ] Camera model loaded: platform 332; camera  0; f 0.940x0.940; poses 1
+04:27:01 [App     ] Camera model loaded: platform 333; camera  0; f 0.923x0.923; poses 1
+04:27:01 [App     ] Camera model loaded: platform 334; camera  0; f 0.877x0.877; poses 1
+04:27:01 [App     ] Camera model loaded: platform 335; camera  0; f 0.880x0.880; poses 1
+04:27:01 [App     ] Camera model loaded: platform 336; camera  0; f 0.875x0.875; poses 1
+04:27:01 [App     ] Camera model loaded: platform 337; camera  0; f 0.876x0.876; poses 1
+04:27:01 [App     ] Camera model loaded: platform 338; camera  0; f 0.874x0.874; poses 1
+04:27:01 [App     ] Camera model loaded: platform 339; camera  0; f 0.876x0.876; poses 1
+04:27:01 [App     ] Camera model loaded: platform 340; camera  0; f 0.874x0.874; poses 1
+04:27:01 [App     ] Camera model loaded: platform 341; camera  0; f 0.882x0.882; poses 1
+04:27:01 [App     ] Camera model loaded: platform 342; camera  0; f 0.884x0.884; poses 1
+04:27:01 [App     ] Camera model loaded: platform 343; camera  0; f 0.917x0.917; poses 1
+04:27:01 [App     ] Camera model loaded: platform 344; camera  0; f 0.907x0.907; poses 1
+04:27:01 [App     ] Camera model loaded: platform 345; camera  0; f 0.910x0.910; poses 1
+04:27:01 [App     ] Camera model loaded: platform 346; camera  0; f 0.911x0.911; poses 1
+04:27:01 [App     ] Camera model loaded: platform 347; camera  0; f 0.900x0.900; poses 1
+04:27:01 [App     ] Camera model loaded: platform 348; camera  0; f 0.901x0.901; poses 1
+04:27:01 [App     ] Camera model loaded: platform 349; camera  0; f 0.905x0.905; poses 1
+04:27:01 [App     ] Camera model loaded: platform 350; camera  0; f 0.945x0.945; poses 1
+04:27:01 [App     ] Camera model loaded: platform 351; camera  0; f 0.930x0.930; poses 1
+04:27:01 [App     ] Camera model loaded: platform 352; camera  0; f 0.914x0.914; poses 1
+04:27:01 [App     ] Camera model loaded: platform 353; camera  0; f 0.928x0.928; poses 1
+04:27:01 [App     ] Camera model loaded: platform 354; camera  0; f 0.926x0.926; poses 1
+04:27:01 [App     ] Camera model loaded: platform 355; camera  0; f 0.928x0.928; poses 1
+04:27:01 [App     ] Camera model loaded: platform 356; camera  0; f 0.929x0.929; poses 1
+04:27:01 [App     ] Camera model loaded: platform 357; camera  0; f 0.930x0.930; poses 1
+04:27:01 [App     ] Camera model loaded: platform 358; camera  0; f 0.934x0.934; poses 1
+04:27:01 [App     ] Camera model loaded: platform 359; camera  0; f 0.925x0.925; poses 1
+04:27:01 [App     ] Camera model loaded: platform 360; camera  0; f 0.949x0.949; poses 1
+04:27:01 [App     ] Camera model loaded: platform 361; camera  0; f 0.945x0.945; poses 1
+04:27:01 [App     ] Camera model loaded: platform 362; camera  0; f 0.936x0.936; poses 1
+04:27:01 [App     ] Camera model loaded: platform 363; camera  0; f 0.944x0.944; poses 1
+04:27:01 [App     ] Camera model loaded: platform 364; camera  0; f 0.929x0.929; poses 1
+04:27:01 [App     ] Camera model loaded: platform 365; camera  0; f 0.930x0.930; poses 1
+04:27:01 [App     ] Camera model loaded: platform 366; camera  0; f 0.931x0.931; poses 1
+04:27:01 [App     ] Camera model loaded: platform 367; camera  0; f 0.936x0.936; poses 1
+04:27:01 [App     ] Camera model loaded: platform 368; camera  0; f 0.931x0.931; poses 1
+04:27:01 [App     ] Camera model loaded: platform 369; camera  0; f 0.915x0.915; poses 1
+04:27:01 [App     ] Camera model loaded: platform 370; camera  0; f 0.930x0.930; poses 1
+04:27:01 [App     ] Camera model loaded: platform 371; camera  0; f 0.915x0.915; poses 1
+04:27:01 [App     ] Camera model loaded: platform 372; camera  0; f 0.916x0.916; poses 1
+04:27:01 [App     ] Camera model loaded: platform 373; camera  0; f 0.928x0.928; poses 1
+04:27:01 [App     ] Camera model loaded: platform 374; camera  0; f 0.916x0.916; poses 1
+04:27:01 [App     ] Camera model loaded: platform 375; camera  0; f 0.933x0.933; poses 1
+04:27:01 [App     ] Camera model loaded: platform 376; camera  0; f 0.932x0.932; poses 1
+04:27:01 [App     ] Camera model loaded: platform 377; camera  0; f 0.935x0.935; poses 1
+04:27:01 [App     ] Camera model loaded: platform 378; camera  0; f 0.943x0.943; poses 1
+04:27:01 [App     ] Camera model loaded: platform 379; camera  0; f 0.941x0.941; poses 1
+04:27:01 [App     ] Camera model loaded: platform 380; camera  0; f 0.923x0.923; poses 1
+04:27:01 [App     ] Camera model loaded: platform 381; camera  0; f 0.923x0.923; poses 1
+04:27:01 [App     ] Camera model loaded: platform 382; camera  0; f 0.880x0.880; poses 1
+04:27:01 [App     ] Camera model loaded: platform 383; camera  0; f 0.895x0.895; poses 1
+04:27:01 [App     ] Camera model loaded: platform 384; camera  0; f 0.932x0.932; poses 1
+04:27:01 [App     ] Camera model loaded: platform 385; camera  0; f 0.920x0.920; poses 1
+04:27:01 [App     ] Camera model loaded: platform 386; camera  0; f 0.897x0.897; poses 1
+04:27:01 [App     ] Camera model loaded: platform 387; camera  0; f 0.908x0.908; poses 1
+04:27:01 [App     ] Camera model loaded: platform 388; camera  0; f 0.895x0.895; poses 1
+04:27:01 [App     ] Camera model loaded: platform 389; camera  0; f 0.922x0.922; poses 1
+04:27:01 [App     ] Camera model loaded: platform 390; camera  0; f 0.880x0.880; poses 1
+04:27:01 [App     ] Camera model loaded: platform 391; camera  0; f 1.170x1.170; poses 1
+04:27:01 [App     ] Camera model loaded: platform 392; camera  0; f 1.043x1.043; poses 1
+04:27:01 [App     ] Camera model loaded: platform 393; camera  0; f 0.872x0.872; poses 1
+04:27:01 [App     ] Camera model loaded: platform 394; camera  0; f 0.880x0.880; poses 1
+04:27:01 [App     ] Camera model loaded: platform 395; camera  0; f 0.885x0.885; poses 1
+04:27:01 [App     ] Camera model loaded: platform 396; camera  0; f 0.941x0.941; poses 1
+04:27:01 [App     ] Camera model loaded: platform 397; camera  0; f 0.946x0.946; poses 1
+04:27:01 [App     ] Camera model loaded: platform 398; camera  0; f 0.947x0.947; poses 1
+04:27:01 [App     ] Camera model loaded: platform 399; camera  0; f 0.947x0.947; poses 1
+04:27:01 [App     ] Camera model loaded: platform 400; camera  0; f 0.949x0.949; poses 1
+04:27:01 [App     ] Camera model loaded: platform 401; camera  0; f 0.926x0.926; poses 1
+04:27:01 [App     ] Camera model loaded: platform 402; camera  0; f 0.954x0.954; poses 1
+04:27:01 [App     ] Camera model loaded: platform 403; camera  0; f 0.992x0.992; poses 1
+04:27:01 [App     ] Camera model loaded: platform 404; camera  0; f 1.003x1.003; poses 1
+04:27:01 [App     ] Camera model loaded: platform 405; camera  0; f 1.028x1.028; poses 1
+04:27:01 [App     ] Camera model loaded: platform 406; camera  0; f 0.919x0.919; poses 1
+04:27:01 [App     ] Camera model loaded: platform 407; camera  0; f 0.893x0.893; poses 1
+04:27:01 [App     ] Camera model loaded: platform 408; camera  0; f 0.916x0.916; poses 1
+04:27:01 [App     ] Camera model loaded: platform 409; camera  0; f 0.923x0.923; poses 1
+04:27:01 [App     ] Camera model loaded: platform 410; camera  0; f 0.919x0.919; poses 1
+04:27:01 [App     ] Camera model loaded: platform 411; camera  0; f 0.920x0.920; poses 1
+04:27:01 [App     ] Camera model loaded: platform 412; camera  0; f 0.887x0.887; poses 1
+04:27:01 [App     ] Camera model loaded: platform 413; camera  0; f 0.892x0.892; poses 1
+04:27:01 [App     ] Camera model loaded: platform 414; camera  0; f 0.887x0.887; poses 1
+04:27:01 [App     ] Camera model loaded: platform 415; camera  0; f 0.909x0.909; poses 1
+04:27:01 [App     ] Camera model loaded: platform 416; camera  0; f 0.924x0.924; poses 1
+04:27:01 [App     ] Camera model loaded: platform 417; camera  0; f 0.925x0.925; poses 1
+04:27:01 [App     ] Camera model loaded: platform 418; camera  0; f 0.927x0.927; poses 1
+04:27:01 [App     ] Camera model loaded: platform 419; camera  0; f 0.912x0.912; poses 1
+04:27:01 [App     ] Camera model loaded: platform 420; camera  0; f 0.947x0.947; poses 1
+04:27:01 [App     ] Camera model loaded: platform 421; camera  0; f 0.900x0.900; poses 1
+04:27:01 [App     ] Scene loaded from interface format (851ms):
+	422 images (422 calibrated) with a total of 287.37 MPixels (0.68 MPixels/image)
+	194682 points, 0 vertices, 0 faces
+04:27:01 [App     ] Mesh loaded: 441239 vertices, 882942 faces (73ms)
+Initialized views 1 (0.24%, 337ms, ETA 0ms)...
+Initialized views 3 (0.71%, 461ms, ETA 0ms)...
+Initialized views 5 (1.18%, 569ms, ETA 47s)...
+Initialized views 8 (1.90%, 693ms, ETA 35s)...
+Initialized views 9 (2.13%, 795ms, ETA 36s)...
+Initialized views 12 (2.84%, 909ms, ETA 31s)...
+Initialized views 14 (3.32%, 1s, ETA 31s)...   
+Initialized views 16 (3.79%, 1s, ETA 29s)...
+Initialized views 18 (4.27%, 1s, ETA 29s)...
+Initialized views 20 (4.74%, 1s, ETA 28s)...
+Initialized views 22 (5.21%, 1s, ETA 27s)...
+Initialized views 25 (5.92%, 1s, ETA 25s)...
+Initialized views 28 (6.64%, 1s, ETA 24s)...
+Initialized views 31 (7.35%, 1s, ETA 23s)...
+Initialized views 35 (8.29%, 2s, ETA 22s)...
+Initialized views 38 (9.00%, 2s, ETA 21s)...
+Initialized views 41 (9.72%, 2s, ETA 20s)...
+Initialized views 44 (10.43%, 2s, ETA 20s)...
+Initialized views 45 (10.66%, 2s, ETA 20s)...
+Initialized views 48 (11.37%, 2s, ETA 20s)...
+Initialized views 51 (12.09%, 2s, ETA 20s)...
+Initialized views 53 (12.56%, 2s, ETA 20s)...
+Initialized views 56 (13.27%, 3s, ETA 19s)...
+Initialized views 59 (13.98%, 3s, ETA 19s)...
+Initialized views 63 (14.93%, 3s, ETA 18s)...
+Initialized views 66 (15.64%, 3s, ETA 18s)...
+Initialized views 69 (16.35%, 3s, ETA 18s)...
+Initialized views 71 (16.82%, 3s, ETA 18s)...
+Initialized views 73 (17.30%, 3s, ETA 18s)...
+Initialized views 76 (18.01%, 3s, ETA 17s)...
+Initialized views 78 (18.48%, 4s, ETA 17s)...
+Initialized views 81 (19.19%, 4s, ETA 17s)...
+Initialized views 83 (19.67%, 4s, ETA 17s)...
+Initialized views 86 (20.38%, 4s, ETA 16s)...
+Initialized views 89 (21.09%, 4s, ETA 16s)...
+Initialized views 92 (21.80%, 4s, ETA 16s)...
+Initialized views 94 (22.27%, 4s, ETA 16s)...
+Initialized views 96 (22.75%, 4s, ETA 16s)...
+Initialized views 98 (23.22%, 4s, ETA 16s)...
+Initialized views 101 (23.93%, 5s, ETA 16s)...
+Initialized views 103 (24.41%, 5s, ETA 16s)...
+Initialized views 106 (25.12%, 5s, ETA 15s)...
+Initialized views 109 (25.83%, 5s, ETA 15s)...
+Initialized views 112 (26.54%, 5s, ETA 15s)...
+Initialized views 116 (27.49%, 5s, ETA 15s)...
+Initialized views 119 (28.20%, 5s, ETA 14s)...
+Initialized views 122 (28.91%, 5s, ETA 14s)...
+Initialized views 124 (29.38%, 6s, ETA 14s)...
+Initialized views 127 (30.09%, 6s, ETA 14s)...
+Initialized views 130 (30.81%, 6s, ETA 14s)...
+Initialized views 132 (31.28%, 6s, ETA 14s)...
+Initialized views 135 (31.99%, 6s, ETA 14s)...
+Initialized views 138 (32.70%, 6s, ETA 14s)...
+Initialized views 141 (33.41%, 6s, ETA 13s)...
+Initialized views 144 (34.12%, 7s, ETA 13s)...
+Initialized views 147 (34.83%, 7s, ETA 13s)...
+Initialized views 150 (35.55%, 7s, ETA 13s)...
+Initialized views 153 (36.26%, 7s, ETA 13s)...
+Initialized views 155 (36.73%, 7s, ETA 13s)...
+Initialized views 157 (37.20%, 7s, ETA 13s)...
+Initialized views 159 (37.68%, 7s, ETA 12s)...
+Initialized views 161 (38.15%, 7s, ETA 12s)...
+Initialized views 163 (38.63%, 8s, ETA 12s)...
+Initialized views 166 (39.34%, 8s, ETA 12s)...
+Initialized views 170 (40.28%, 8s, ETA 12s)...
+Initialized views 173 (41.00%, 8s, ETA 12s)...
+Initialized views 177 (41.94%, 8s, ETA 11s)...
+Initialized views 179 (42.42%, 8s, ETA 11s)...
+Initialized views 181 (42.89%, 8s, ETA 11s)...
+Initialized views 183 (43.36%, 8s, ETA 11s)...
+Initialized views 185 (43.84%, 9s, ETA 11s)...
+Initialized views 187 (44.31%, 9s, ETA 11s)...
+Initialized views 191 (45.26%, 9s, ETA 11s)...
+Initialized views 195 (46.21%, 9s, ETA 10s)...
+Initialized views 197 (46.68%, 9s, ETA 10s)...
+Initialized views 201 (47.63%, 9s, ETA 10s)...
+Initialized views 204 (48.34%, 9s, ETA 10s)...
+Initialized views 206 (48.82%, 9s, ETA 10s)...
+Initialized views 208 (49.29%, 9s, ETA 10s)...
+Initialized views 209 (49.53%, 10s, ETA 10s)...
+Initialized views 212 (50.24%, 10s, ETA 10s)...
+Initialized views 214 (50.71%, 10s, ETA 10s)...
+Initialized views 217 (51.42%, 10s, ETA 9s)... 
+Initialized views 220 (52.13%, 10s, ETA 9s)...
+Initialized views 224 (53.08%, 10s, ETA 9s)...
+Initialized views 227 (53.79%, 10s, ETA 9s)...
+Initialized views 230 (54.50%, 10s, ETA 9s)...
+Initialized views 232 (54.98%, 11s, ETA 9s)...
+Initialized views 234 (55.45%, 11s, ETA 8s)...
+Initialized views 236 (55.92%, 11s, ETA 8s)...
+Initialized views 238 (56.40%, 11s, ETA 8s)...
+Initialized views 241 (57.11%, 11s, ETA 8s)...
+Initialized views 244 (57.82%, 11s, ETA 8s)...
+Initialized views 248 (58.77%, 11s, ETA 8s)...
+Initialized views 251 (59.48%, 11s, ETA 8s)...
+Initialized views 254 (60.19%, 12s, ETA 7s)...
+Initialized views 257 (60.90%, 12s, ETA 7s)...
+Initialized views 260 (61.61%, 12s, ETA 7s)...
+Initialized views 264 (62.56%, 12s, ETA 7s)...
+Initialized views 267 (63.27%, 12s, ETA 7s)...
+Initialized views 269 (63.74%, 12s, ETA 7s)...
+Initialized views 271 (64.22%, 12s, ETA 7s)...
+Initialized views 273 (64.69%, 12s, ETA 7s)...
+Initialized views 275 (65.17%, 13s, ETA 6s)...
+Initialized views 278 (65.88%, 13s, ETA 6s)...
+Initialized views 280 (66.35%, 13s, ETA 6s)...
+Initialized views 283 (67.06%, 13s, ETA 6s)...
+Initialized views 287 (68.01%, 13s, ETA 6s)...
+Initialized views 289 (68.48%, 13s, ETA 6s)...
+Initialized views 292 (69.19%, 13s, ETA 6s)...
+Initialized views 294 (69.67%, 13s, ETA 6s)...
+Initialized views 296 (70.14%, 14s, ETA 5s)...
+Initialized views 298 (70.62%, 14s, ETA 5s)...
+Initialized views 300 (71.09%, 14s, ETA 5s)...
+Initialized views 303 (71.80%, 14s, ETA 5s)...
+Initialized views 306 (72.51%, 14s, ETA 5s)...
+Initialized views 309 (73.22%, 14s, ETA 5s)...
+Initialized views 312 (73.93%, 14s, ETA 5s)...
+Initialized views 315 (74.64%, 14s, ETA 5s)...
+Initialized views 318 (75.36%, 15s, ETA 4s)...
+Initialized views 320 (75.83%, 15s, ETA 4s)...
+Initialized views 323 (76.54%, 15s, ETA 4s)...
+Initialized views 325 (77.01%, 15s, ETA 4s)...
+Initialized views 327 (77.49%, 15s, ETA 4s)...
+Initialized views 330 (78.20%, 15s, ETA 4s)...
+Initialized views 333 (78.91%, 15s, ETA 4s)...
+Initialized views 337 (79.86%, 15s, ETA 4s)...
+Initialized views 340 (80.57%, 16s, ETA 3s)...
+Initialized views 343 (81.28%, 16s, ETA 3s)...
+Initialized views 346 (81.99%, 16s, ETA 3s)...
+Initialized views 348 (82.46%, 16s, ETA 3s)...
+Initialized views 349 (82.70%, 16s, ETA 3s)...
+Initialized views 352 (83.41%, 16s, ETA 3s)...
+Initialized views 355 (84.12%, 16s, ETA 3s)...
+Initialized views 358 (84.83%, 17s, ETA 3s)...
+Initialized views 361 (85.55%, 17s, ETA 2s)...
+Initialized views 365 (86.49%, 17s, ETA 2s)...
+Initialized views 367 (86.97%, 17s, ETA 2s)...
+Initialized views 369 (87.44%, 17s, ETA 2s)...
+Initialized views 371 (87.91%, 17s, ETA 2s)...
+Initialized views 373 (88.39%, 17s, ETA 2s)...
+Initialized views 376 (89.10%, 17s, ETA 2s)...
+Initialized views 378 (89.57%, 17s, ETA 2s)...
+Initialized views 380 (90.05%, 18s, ETA 1s)...
+Initialized views 383 (90.76%, 18s, ETA 1s)...
+Initialized views 386 (91.47%, 18s, ETA 1s)...
+Initialized views 389 (92.18%, 18s, ETA 1s)...
+Initialized views 391 (92.65%, 18s, ETA 1s)...
+Initialized views 393 (93.13%, 18s, ETA 1s)...
+Initialized views 396 (93.84%, 18s, ETA 1s)...
+Initialized views 398 (94.31%, 18s, ETA 1s)...
+Initialized views 400 (94.79%, 19s, ETA 1s)...
+Initialized views 403 (95.50%, 19s, ETA 903ms)...
+Initialized views 406 (96.21%, 19s, ETA 758ms)...
+Initialized views 410 (97.16%, 19s, ETA 566ms)...
+Initialized views 413 (97.87%, 19s, ETA 424ms)...
+Initialized views 417 (98.82%, 19s, ETA 235ms)...
+Initialized views 419 (99.29%, 19s, ETA 141ms)...
+Initialized views 420 (99.53%, 19s, ETA 94ms)... 
+Initialized views 421 (99.76%, 19s, ETA 47ms)...
+Initialized views 422 (100.00%, 20s, ETA 0ms)...
+Initialized views 422 (100%, 20s167ms)          
+04:28:06 [App     ] Assigning the best view to each face completed: 882942 faces (1m4s282ms)
+04:32:34 [App     ] Generating texture atlas and image completed: 29549 patches, 8192 image size, 3 textures (4m27s914ms)
+04:32:34 [App     ] Mesh texturing completed: 441239 vertices, 882942 faces (5m32s229ms)
+04:33:02 [App     ] Mesh saved: 441239 vertices, 882942 faces (28s557ms)
+04:33:03 [App     ] MEMORYINFO: {
+04:33:03 [App     ] 	VmPeak:	12611888 kB
+04:33:03 [App     ] 	VmSize:	12611888 kB
+04:33:03 [App     ] } ENDINFO
