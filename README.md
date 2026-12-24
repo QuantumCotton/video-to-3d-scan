@@ -5,8 +5,9 @@ Turn a phone walk-around of a space into a navigable 3D model (GLB) and open it 
 **Status: works end to end — with problems we have not been able to solve. See [ISSUES.md](ISSUES.md). Help wanted.**
 
 **Update:** the reconstruction code is now in `pipeline/`, with the log and the measured result of our latest run.
-The model our viewer ships turned out to be scrambled by two bugs in our own converter — cause found, fixed, and covered
-by a test (ISSUES.md, issue 2). Issues 1 and 3 are still open.
+The model our viewer ships turned out to be scrambled by two bugs in our own converter. The bugs are fixed and covered
+by a file-level test (ISSUES.md, issue 2) — the fix is verified by reading the output back, and has not yet been confirmed
+by eye. Issues 1 and 3 are still open.
 
 ## What is here
 

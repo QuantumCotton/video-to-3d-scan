@@ -1,6 +1,7 @@
 # Open issues — help wanted
 
-Three problems. The cause of #2 is found and fixed in this repository. #1 and #3 are open.
+Three problems. The cause of #2 is found and fixed in this repository — the wiring is verified by reading the files
+back, not yet by eye. #1 and #3 are open.
 Facts only; what we do not know is stated as not known.
 
 ## 1. The viewer hard-reboots a flagship Android phone — HIGH, open
@@ -70,13 +71,18 @@ same mesh gives exactly 783,740 triangles and 0.0% long edges. Numbers: `pipelin
 
 **Fixed in:** `pipeline/glb_build2.py` and `pipeline/glb_build.py`, each changed line carries a comment.
 
-**Not done / not known:**
-- The fixed output has been checked by reading the GLB back, not by looking at it rendered. We have not yet put it in front of the viewer.
+**Not done / not known — read this before trusting the fix:**
+- **Geometry is verified by reading the GLB back, not by eye.** A fixed file loads in `viewer/index.html` without an
+  error, but the screenshot we captured (software rendering, the viewer's default view) does not show a clean room — it
+  shows torn strips. We have not established whether that is the viewing angle, the viewer's wall and ceiling crop, the
+  UV reading, or the mesh itself. Until someone looks at a proper render, treat this as "wiring corrected", nothing more.
 - Exports still carry **no normals** — in a PBR viewer they render as flat, broken bands (workaround: `tools/bake_normals.py`, or unlit materials as this viewer uses).
-- The UV orientation is chosen by eye from four candidates. We do not know how to determine it from the file.
-- Which code path produced the models our viewer demos use. They do not show this defect.
+- The UV orientation is one of four candidates, picked by eye. It has never been validated on a correctly wired mesh,
+  because every export up to now was scrambled.
+- The model files our viewer pages load are still the broken exports. They are not in the repo (private property).
+  Rebuilding them with the fixed converter is the next step on our side.
 
-**Wanted:** a review of the two fixes, and a known-good way to get normals and UV orientation without guessing.
+**Wanted:** a review of the two fixes, a look at a fixed export in a real viewer, and a known-good way to get normals and UV orientation without guessing.
 
 ## 3. Decimation smears textures across UV seams — LOW, open
 

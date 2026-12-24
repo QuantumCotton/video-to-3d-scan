@@ -134,6 +134,9 @@ fixed converter emits 100% of the input triangles, each exactly once, in the rig
 was built by the broken converter and measures 89.5% long-edge triangles; the same mesh through this one measures 0.0%
 (`logs/last-run-result.txt`).
 
+That is a check on the wiring, done by reading the file back. It is not a visual check: loaded in the viewer, a fixed file
+opens without an error but has not yet been seen to render as a clean room (ISSUES.md, issue 2, "Not done").
+
 `glb_build.py` is the earlier single-atlas version. It had bug 1 and carries the same fix.
 
 ## Not included
