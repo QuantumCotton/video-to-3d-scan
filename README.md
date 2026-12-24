@@ -4,14 +4,18 @@ Turn a phone walk-around of a space into a navigable 3D model (GLB) and open it 
 
 **Status: works end to end — with problems we have not been able to solve. See [ISSUES.md](ISSUES.md). Help wanted.**
 
+**Update:** the reconstruction code is now in `pipeline/`, with the log and the measured result of our latest run.
+The model our viewer ships turned out to be scrambled by two bugs in our own converter — cause found, fixed, and covered
+by a test (ISSUES.md, issue 2). Issues 1 and 3 are still open.
+
 ## What is here
 
 | Folder | What it is |
 |---|---|
 | `viewer/` | Self-contained WebGL viewer (three.js r160, no build step). Orbit / zoom, crop walls, X-ray, ceiling cut for a dollhouse view, level dials, tap-to-measure with tape calibration, preset views. Loads any GLB. |
-| `tools/` | GLB surgery and diagnostics: phone-weight decimation, normals baking, UV checks, offline renders, headless render proof. |
+| `tools/` | GLB surgery and diagnostics: phone-weight decimation, normals baking, UV checks, offline renders, headless render proof, and a connectivity check for the converter. |
+| `pipeline/` | Reconstruction, as it ran: the OpenMVS Dockerfile, the stage runner, its watchdog, a status feed, the PLY→GLB converters, and the run log of our reference scan. Start at `pipeline/README.md`. |
 | `docs/` | Pipeline, capture guide, phone weight gates, viewer hardening. |
-| `pipeline/` | Reconstruction scripts — **being added** (they are on the capture workstation, currently offline). `docs/pipeline.md` documents the stage chain meanwhile. |
 
 ## View a model
 
@@ -33,7 +37,8 @@ Turn a phone walk-around of a space into a navigable 3D model (GLB) and open it 
 ## How a scan is made
 
 Film → calibrated frames → OpenMVS in Docker (densify → mesh → refine → texture) → GLB builds (full and phone-weight) → this viewer.
-Details: `docs/pipeline.md` and `docs/capture-guide.md`.
+The reconstruction is CPU-only; it needs memory (up to about 40 GB on our scan), not a GPU.
+Details: `docs/pipeline.md`, `pipeline/README.md` and `docs/capture-guide.md`.
 
 ## Two viewer builds, on purpose
 
@@ -46,3 +51,4 @@ They differ by three settings. The list, and what we do not know about it, is in
 
 The code in this repository is all rights reserved; no license is granted yet.
 The vendored three.js r160 files under `viewer/js/` are MIT — see `viewer/js/LICENSE-three.txt`.
+OpenMVS and vcglib are not included; `pipeline/docker/Dockerfile` fetches them from their own repositories under their own licenses.

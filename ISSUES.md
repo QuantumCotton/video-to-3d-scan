@@ -1,8 +1,9 @@
 # Open issues — help wanted
 
-Three problems we have not solved. Facts only; what we do not know is stated as not known.
+Three problems. The cause of #2 is found and fixed in this repository. #1 and #3 are open.
+Facts only; what we do not know is stated as not known.
 
-## 1. The viewer hard-reboots a flagship Android phone — HIGH
+## 1. The viewer hard-reboots a flagship Android phone — HIGH, open
 
 **Device:** Pixel 10 Pro (Android). Browser versions were not recorded.
 
@@ -31,17 +32,53 @@ Also relevant: the oldest version of this viewer called `location.reload()` auto
 
 **Model file:** not in the repo (private property). It can be shared privately with anyone seriously digging in.
 
-## 2. The mesh-to-GLB step is the weakest link — MEDIUM
+## 2. Exports from the mesh-to-GLB converter were garbage — MEDIUM, cause found and fixed
 
-OpenMVS gives us a textured PLY. Our own converter turns that into glTF, and:
-- the exports carry **no normals** — in a PBR viewer they render as flat, broken bands (workaround: `tools/bake_normals.py`, or unlit materials as this viewer uses);
-- some exports came out with **broken triangle indexing** — more than ~90% of triangles had an edge longer than 15% of the model's span ("spike soup"), which no viewer fix repairs.
+**Symptom as we first described it:** exports from our own converter (`pipeline/glb_build2.py`, PLY → glTF) came out with
+broken triangle indexing — triangles with edges as long as the whole model ("spike soup"), which no viewer fix repairs.
 
-**Not known:** whether OpenMVS's output or our converter is at fault. The converter source is being added to `pipeline/`.
+**Cause: two bugs in the converter, not in OpenMVS.**
 
-**Wanted:** a known-good OpenMVS → glTF path, or a review of the converter once it is up.
+1. *Vertex order.* `np.unique(…, return_index=True)` returns the unique vertices sorted by value, together with the index
+   of each one's first occurrence. The triangle indices were built against that sorted order, but the vertex pool was
+   assembled by sorting the occurrence indices instead — a different order. So every index pointed at the wrong vertex.
+   One line: use the occurrence indices as given.
+2. *Texture tile.* To decide which atlas a triangle belongs to, the code looked up each corner's tile in the
+   deduplicated vertex pool, but indexed it with the corner's original PLY vertex number instead of its pool index.
+   The pool has more entries than the PLY has vertices, so nothing raised an error; the tiles were simply wrong, and most
+   triangles were drawn in the wrong one, about 40% of them twice. One line: index with the pool index.
 
-## 3. Decimation smears textures across UV seams — LOW
+**Proof.** `tools/check_converter.py` feeds a converter the real scan, reads the GLB back and compares:
+
+| Final scan, 882,942 triangles, 3 atlases | Real triangles | Input triangles present | Edge > 15% of span | Triangles per atlas |
+|---|---|---|---|---|
+| Code as first written | 0.00% | 0.00% | 41.0% | 847,314 / 340,015 / 34,281 |
+| Vertex order fixed | 100.00% | 100.00% | 0.0% | 878,507 / 346,932 / 34,331 |
+| Both fixed (this repo) | 100.00% | 100.00% | 0.0% | 706,849 / 162,278 / 13,815 — exactly the mesh's own split |
+
+On the larger scan (4,658,977 triangles, 4 atlases): 0.00% real triangles as first written, 17.7% long edges, 7,991,385
+triangles emitted for 4,658,977 inputs. Both fixed: 100% real, 0.0% long edges, 2,720,128 / 1,251,285 / 609,100 / 78,464 —
+again the mesh's own split. An export of ours measured earlier showed more than 90% long-edge triangles.
+
+```
+python3 tools/check_converter.py pipeline/glb_build2.py --show-original
+```
+
+**The model our viewer site serves was one of those exports.** Built from a 783,740-triangle textured mesh, it holds
+1,052,600 triangles, 89.5% of them with an edge longer than 15% of the model's span. Through the fixed converter the
+same mesh gives exactly 783,740 triangles and 0.0% long edges. Numbers: `pipeline/logs/last-run-result.txt`.
+
+**Fixed in:** `pipeline/glb_build2.py` and `pipeline/glb_build.py`, each changed line carries a comment.
+
+**Not done / not known:**
+- The fixed output has been checked by reading the GLB back, not by looking at it rendered. We have not yet put it in front of the viewer.
+- Exports still carry **no normals** — in a PBR viewer they render as flat, broken bands (workaround: `tools/bake_normals.py`, or unlit materials as this viewer uses).
+- The UV orientation is chosen by eye from four candidates. We do not know how to determine it from the file.
+- Which code path produced the models our viewer demos use. They do not show this defect.
+
+**Wanted:** a review of the two fixes, and a known-good way to get normals and UV orientation without guessing.
+
+## 3. Decimation smears textures across UV seams — LOW, open
 
 `tools/build_phone_glb.sh` decimates with `fast_simplification` and transfers UVs from the nearest original vertex. Across UV chart boundaries this smears textures ("not stitched"). Current workaround: leave geometry untouched and shrink textures instead.
 

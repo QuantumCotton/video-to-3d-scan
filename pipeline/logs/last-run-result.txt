@@ -1,0 +1,41 @@
+THE LAST RUN — WHAT IT PRODUCED, MEASURED FROM THE FILES IT LEFT
+=================================================================
+
+Run: 9 November 2026. OpenMVS v2.3.0, 422 photos, a 24-thread CPU, 31 GB RAM.
+
+  1. ReconstructMesh scene_dense.mvs -o scene_mesh_v2.ply -d 4 --target-face-num 900000 --remove-spurious 50
+         8 min 21 s, peak memory 39.9 GB   ->  scene_mesh_v2.ply        441,239 verts / 882,942 faces
+  2. TextureMesh -i scene_dense.mvs -m scene_mesh_v2.ply -o scene_textured_v2.ply --resolution-level 1
+         5 min 32 s, peak memory 12.6 GB   ->  scene_textured_v2.ply    the same mesh, 29,549 patches,
+                                                                           3 atlases at 8192 x 8192
+
+Both steps completed normally. The textured mesh is fine.
+The result went wrong one step later: PLY -> GLB, in our own converter (glb_build2.py).
+
+What a correct export looks like
+  exactly the mesh's triangle count,
+  split across atlases the way the mesh itself splits them,
+  and essentially no triangle with an edge longer than 15% of the model's span.
+
+THE MODEL OUR VIEWER SERVES — built from a 783,740-triangle textured mesh, converter as it was
+  triangles                 1,052,600      for 783,740 in the mesh (many drawn twice)
+  triangles per atlas       712,461 / 299,866 / 40,273      the mesh's own split: 616,059 / 152,304 / 15,377
+  longest edge, median      25.4% of the model's span
+  edge longer than 15%      89.5% of triangles
+
+SAME MESH, CONVERTER WITH THE TWO FIXES (pipeline/glb_build2.py in this repo), atlases at 512 px
+  file                      21.1 MB
+  triangles                   783,740      exact
+  triangles per atlas       616,059 / 152,304 / 15,377      exact
+  longest edge, median       0.032% of the span
+  edge longer than 15%       0.0% of triangles
+
+LAST MESH THE PIPELINE MADE (882,942 triangles), converter with the two fixes, atlases at 512 px
+  file                      23.7 MB
+  triangles                   882,942      exact
+  triangles per atlas       706,849 / 162,278 / 13,815      exact
+  longest edge, median       0.031% of the span
+  edge longer than 15%       0.0% of triangles
+
+How these were measured: by reading each GLB back — its vertex table and every triangle index — and comparing
+with the mesh the GLB was made from. tools/check_converter.py does the same and can be run on any scan.
