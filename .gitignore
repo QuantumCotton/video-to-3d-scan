@@ -1,0 +1,21 @@
+# scans and media are never committed
+*.glb
+*.gltf
+*.ply
+*.bin
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.mp4
+models/*
+!models/README.md
+
+# local + scratch
+_src/
+.env
+.env.*
+*.log
+__pycache__/
+*.pyc
+.DS_Store

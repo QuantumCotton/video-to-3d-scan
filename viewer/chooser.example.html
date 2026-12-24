@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Scan — pick your build</title>
+<style>
+  :root{--bg:#07090e;--ink:#e7ecf5;--dim:#8b95a9;--line:#1b2334;--acc:#ff7a1a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 18px}
+  .eyebrow{font:600 11px/1 ui-monospace,monospace;letter-spacing:.26em;color:var(--acc);text-transform:uppercase;margin-bottom:14px}
+  h1{font-size:clamp(28px,7vw,42px);font-weight:400;text-align:center;line-height:1.1;margin-bottom:8px}
+  h1 span{color:var(--acc)}
+  .sub{color:var(--dim);text-align:center;font-style:italic;margin-bottom:34px;max-width:420px}
+  a.door{display:block;width:100%;max-width:430px;text-decoration:none;border-radius:16px;padding:24px 22px;margin:10px 0;border:1px solid var(--line)}
+  .door b{display:block;font-size:21px;margin-bottom:6px}
+  .door small{color:var(--dim);font-size:14px;line-height:1.5;display:block}
+  .phone{background:linear-gradient(160deg,#0f2417,#0b0f16);border-color:#2a5c3f}
+  .phone b{color:#7ddc9a}
+  .desk{background:linear-gradient(160deg,#241505,#0b0f16);border-color:#4a3413}
+  .desk b{color:#ffb066}
+  .foot{margin-top:30px;color:#5c6578;font:12px/1.7 ui-monospace,monospace;text-align:center}
+</style>
+</head>
+<body>
+<div class="eyebrow">Video-to-3D · Scan</div>
+<h1>Your scan, <span>in 3D.</span></h1>
+<p class="sub">Two builds of the same scan — pick the one that matches your screen.</p>
+<a class="door phone" href="index.html?glb=scan_phone.glb">
+  <b>📱 Phone build — open on mobile</b>
+  <small>263K triangles · loads in ~30–60 s · safe on phones and tablets</small>
+</a>
+<a class="door desk" href="index.html?glb=scan_full.glb">
+  <b>🖥️ Full build — desktop Chrome/Edge</b>
+  <small>1.05M triangles · every detail the scan captured · needs a real GPU, first load ~30 s</small>
+</a>
+<div class="foot">photogrammetry from a phone walk-around · rename the two links to your own GLB files</div>
+</body>
+</html>

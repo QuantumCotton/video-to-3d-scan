@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<script>
+/* Optional URL params: ?glb=<model url or path>  ?title=<heading>  ?room=minX,minZ,maxX,maxZ (crop-wall bounds, model units) */
+var PARAMS = new URLSearchParams(location.search);
+var _t = PARAMS.get('title');
+if (_t) { document.title = _t + ' — 3D'; }
+</script>
+<title>3D Scan Viewer</title>
+<style>
+body{margin:0;background:#dfe3e8;color:#23272e;font-family:system-ui,sans-serif;overflow:hidden}
+canvas{display:block;touch-action:none}
+.hud{position:fixed;top:12px;left:12px;z-index:10;background:rgba(10,14,20,.85);border:1px solid rgba(201,162,75,.4);border-radius:12px;padding:10px 14px;max-width:230px}
+.hud b{color:#e4c877;font-size:14px;letter-spacing:.04em;display:block}
+.hud span{font-size:13px;opacity:.75;display:block;margin-top:3px;line-height:1.4}
+.clab{font-size:13px;letter-spacing:.05em;opacity:.9;margin:7px 0 0}.clab span{float:right}
+.panel{position:fixed;bottom:0;left:0;right:0;z-index:10;background:rgba(10,14,20,.94);border-top:1px solid rgba(201,162,75,.4);padding:12px 14px 14px}
+.row{display:flex;gap:8px;margin-bottom:10px}
+.btn{flex:1;padding:12px 6px;border-radius:12px;border:1px solid rgba(201,162,75,.35);background:#141922;color:#e9e4d8;font-size:14px;font-weight:600;letter-spacing:.03em;min-height:44px}
+.btn.on{background:#e4c877;color:#161310;border-color:#e4c877}
+.btn.smart{flex:1.6}
+label.plab{font-size:13px;color:#e4c877;letter-spacing:.05em;display:block;margin:2px 0 6px}
+input[type=range]{width:100%;height:34px;-webkit-appearance:none;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#3a3126,#e4c877)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#e4c877;margin-top:-10px;border:3px solid #161310}
+#err{position:fixed;bottom:120px;left:50%;transform:translateX(-50%);background:#5c1f1f;color:#ffd7d7;padding:8px 16px;border-radius:18px;font-size:13px;display:none;z-index:20}
+#loadmsg{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:16px;letter-spacing:.08em;opacity:.75}
+
+#tools{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:30;display:flex;gap:10px}
+#tools button{background:#e4c877;color:#111;border:none;border-radius:22px;padding:12px 18px;font-size:14px;font-weight:700;box-shadow:0 4px 18px rgba(0,0,0,.5);min-height:44px}
+#tools button.on{background:#fff;color:#111;outline:3px solid #e4c877}
+.panel{transform:translateY(110%);transition:transform .25s}
+.panel.open{transform:translateY(0)}
+#lvl .note{font-size:12px;opacity:.6;margin:0 0 8px;line-height:1.4}
+
+/* measure chip */
+#chip{position:fixed;top:12px;right:12px;z-index:15;background:rgba(10,14,20,.92);border:1px solid rgba(201,162,75,.5);border-radius:14px;padding:12px 14px;max-width:250px;display:none}
+#chip .big{font-size:17px;font-weight:700;color:#e4c877;letter-spacing:.03em}
+#chip .sub{font-size:13px;opacity:.8;margin-top:4px;line-height:1.45}
+#chip .crow{display:flex;gap:8px;margin-top:10px}
+#chip .cbtn{flex:1;padding:10px 6px;border-radius:10px;border:1px solid rgba(201,162,75,.4);background:#141922;color:#e9e4d8;font-size:13px;font-weight:600;min-height:44px}
+#chip input{width:100%;margin-top:8px;padding:10px;border-radius:10px;border:1px solid rgba(201,162,75,.4);background:#141922;color:#e9e4d8;font-size:16px}
+</style>
+</head>
+<body>
+<div class="hud"><b id="title">3D SCAN</b><span id="hint">one finger = spin · two = zoom/tilt</span></div>
+<div id="loadmsg">LOADING MODEL…</div>
+<div id="err"></div>
+
+<div id="tools">
+  <button id="cropBtn">✂️ CROP</button>
+  <button id="lvlBtn">📐 LEVEL</button>
+  <button id="msrBtn">📏 MEASURE</button>
+  <button id="viewBtn">👁 VIEWS</button>
+</div>
+
+<div class="panel" id="kit">
+  <button id="kitClose" style="position:absolute;top:8px;right:12px;background:none;border:none;color:#fff;font-size:22px;opacity:.6;z-index:5">✕</button>
+  <div class="row">
+    <button class="btn smart" id="b-smart">🧠 SMART VIEW</button>
+    <button class="btn" id="b-reset">🎯 CENTER</button>
+  </div>
+  <div class="clab">WALL 1 — LEFT <span id="l1v">0%</span></div>
+  <input type="range" id="c1" min="0" max="100" value="0">
+  <div class="clab">WALL 2 — RIGHT <span id="l2v">0%</span></div>
+  <input type="range" id="c2" min="0" max="100" value="0">
+  <div class="clab">WALL 3 — BACK <span id="l3v">0%</span></div>
+  <input type="range" id="c3" min="0" max="100" value="0">
+  <div class="clab">WALL 4 — FRONT <span id="l4v">0%</span></div>
+  <input type="range" id="c4" min="0" max="100" value="0">
+  <div class="clab">👁 X-RAY — SEE THROUGH <span id="xv">0%</span></div>
+  <input type="range" id="xray" min="0" max="100" value="0">
+  <label class="plab">CEILING CUT <span id="cutval"></span></label>
+  <input type="range" id="cut" min="0" max="100" value="82" step="1">
+</div>
+
+<div class="panel" id="lvl">
+  <button id="lvlClose" style="position:absolute;top:8px;right:12px;background:none;border:none;color:#fff;font-size:22px;opacity:.6;z-index:5">✕</button>
+  <div class="row" style="margin-bottom:4px">
+    <div style="flex:1;font-size:15px;font-weight:700;color:#e4c877;letter-spacing:.04em">TRUE THE ROOM</div>
+  </div>
+  <p class="note">Nudge the dials until countertop + floor lines look level to your eye. Saved on this phone automatically.</p>
+  <div class="clab">TILT — FRONT ↕ BACK <span id="lv-p">0.0°</span></div>
+  <input type="range" id="lp" min="-50" max="50" value="0">
+  <div class="clab">TILT — LEFT ↕ RIGHT <span id="lv-r">0.0°</span></div>
+  <input type="range" id="lr" min="-50" max="50" value="0">
+  <div class="clab">SPIN — ROTATE ⟲ <span id="lv-s">0.0°</span></div>
+  <input type="range" id="ls" min="-150" max="150" value="0">
+  <div class="row" style="margin-top:12px">
+    <button class="btn" id="lvl-zero">↩️ ZERO ALL</button>
+  </div>
+</div>
+
+<div class="panel" id="views">
+  <button id="viewsClose" style="position:absolute;top:8px;right:12px;background:none;border:none;color:#fff;font-size:22px;opacity:.6;z-index:5">✕</button>
+  <div class="row" style="margin-bottom:4px"><div style="flex:1;font-size:15px;font-weight:700;color:#e4c877;letter-spacing:.04em">PERSPECTIVES</div></div>
+  <div class="row"><button class="btn" id="v-room">🏠 STANDING IN ROOM</button></div>
+  <div class="row"><button class="btn" id="v-corner">📐 CORNER LOOK-IN</button></div>
+  <div class="row"><button class="btn" id="v-top">🪰 ABOVE (DOLLHOUSE)</button></div>
+  <div class="row"><button class="btn" id="v-stove">🧱 FAR WALL</button></div>
+  <div class="row"><button class="btn" id="v-sink">↔️ SIDE WALL</button></div>
+  <p class="note" style="font-size:12px;opacity:.6;margin:8px 0 0;line-height:1.4">Standing view = how it feels to be in the room. Dollhouse = the whole layout from above.</p>
+</div>
+
+<div id="chip">
+  <div class="big" id="chip-big">📏 MEASURE</div>
+  <div class="sub" id="chip-sub">tap any surface — point 1</div>
+  <div class="crow" id="chip-actions" style="display:none">
+    <button class="cbtn" id="chip-cal">CALIBRATE</button>
+    <button class="cbtn" id="chip-clr">CLEAR</button>
+  </div>
+  <div id="calbox" style="display:none">
+    <input id="calin" type="number" inputmode="decimal" placeholder="real length in inches (e.g. 25.5)">
+    <div class="crow">
+      <button class="cbtn" id="cal-set" style="background:#e4c877;color:#111">SET SCALE</button>
+      <button class="cbtn" id="cal-x">✕</button>
+    </div>
+  </div>
+</div>
+
+<script type="importmap">
+{"imports": {"three": "./js/three.module.js"}}
+</script>
+<script>
+(function(){
+  function sheet(id, btn, close){
+    var el = document.getElementById(id);
+    document.getElementById(btn).addEventListener('click', function(){
+      document.querySelectorAll('.panel').forEach(function(p){ if(p!==el) p.classList.remove('open'); });
+      el.classList.toggle('open');
+    });
+    document.getElementById(close).addEventListener('click', function(){ el.classList.remove('open'); });
+  }
+  sheet('kit','cropBtn','kitClose');
+  sheet('lvl','lvlBtn','lvlClose');
+  sheet('views','viewBtn','viewsClose');
+})();
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from './js/controls/OrbitControls.js';
+import { GLTFLoader } from './js/loaders/GLTFLoader.js';
+
+let sizeY = 8;
+const err = (m) => { const e = document.getElementById('err'); e.textContent = m; e.style.display = 'block'; };
+function reportLoadError(e) {
+  let why = 'unknown';
+  try { why = e.message || e.target?.error?.message || String(e); } catch (_) {}
+  err('MODEL FAILED ON THIS DEVICE: ' + why);
+  const t = document.getElementById('loadmsg'); if (t) t.textContent = 'FAILED: ' + why.slice(0, 80);
+}
+
+const renderer = new THREE.WebGLRenderer({antialias:false});
+renderer.setPixelRatio(1);
+renderer.setSize(innerWidth, innerHeight);
+renderer.setClearColor(0xdfe3e8);
+renderer.localClippingEnabled = true;
+document.body.appendChild(renderer.domElement);
+
+// ── v77m GPU DIAG + CONTEXT-LOSS GUARD ──
+window.__diag = { contextLost: false, texAudit: '', recovered: '' };
+(function(){
+  const d = document.createElement('div');
+  d.id = 'diagchip';
+  d.style.cssText = 'position:fixed;left:8px;bottom:96px;z-index:60;background:rgba(10,12,16,.88);color:#ffd9d9;font:12px/1.45 monospace;padding:7px 10px;border-radius:8px;display:none;max-width:92vw;white-space:pre-wrap';
+  document.body.appendChild(d);
+})();
+renderer.domElement.addEventListener('webglcontextlost', (e) => {
+  e.preventDefault(); window.__diag.contextLost = true;
+  renderer.setAnimationLoop(null);
+  const eb = document.getElementById('diagchip');
+  if (eb) { eb.style.display = 'block'; eb.textContent = 'GPU ran out of memory — tap HERE to reload'; eb.onclick = () => location.reload(); }
+});
+renderer.domElement.addEventListener('webglcontextrestored', () => {
+  window.__diag.contextLost = false;
+  renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+});
+
+window.addEventListener('error', (ev) => {
+  const eb = document.getElementById('diagchip');
+  if (eb) { eb.style.display = 'block'; eb.textContent = 'JS ERROR: ' + String(ev.message || '').slice(0, 140); }
+});
+
+const scene = new THREE.Scene();
+window.__scene = scene;
+window.THREE = THREE;
+const camera = new THREE.PerspectiveCamera(50, innerWidth/innerHeight, 0.05, 500);
+window.__cam = camera;
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.12;
+controls.rotateSpeed = 0.35;
+controls.zoomSpeed = 0.5;
+controls.minDistance = 1.5;
+controls.maxDistance = 45;
+controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a8a, 2.6));
+const dir = new THREE.DirectionalLight(0xffffff, 1.1);
+dir.position.set(5, 12, 8); dir.intensity = 1.6;
+scene.add(dir);
+
+// roomGroup carries the model; LEVEL dials rotate this group about room center (origin)
+const roomGroup = new THREE.Group();
+scene.add(roomGroup);
+window.__roomGroup = roomGroup;
+
+// ── CUT PLANES (local/level space; synced to world through the level rotation) ──
+const ceilLocal = new THREE.Plane(new THREE.Vector3(0, -1, 0), 100);
+const smartPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0); // world space, camera-driven
+const wallLocals = {
+  left:  new THREE.Plane(new THREE.Vector3( 1, 0, 0), -100),
+  right: new THREE.Plane(new THREE.Vector3(-1, 0, 0), -100),
+  back:  new THREE.Plane(new THREE.Vector3( 0, 0, 1), -100),
+  front: new THREE.Plane(new THREE.Vector3( 0, 0,-1), -100),
+};
+// world-space planes handed to materials
+const ceilPlane = new THREE.Plane(new THREE.Vector3(0,-1,0), 100);
+const wallPlanes = {
+  left:  new THREE.Plane(new THREE.Vector3( 1, 0, 0), -100),
+  right: new THREE.Plane(new THREE.Vector3(-1, 0, 0), -100),
+  back:  new THREE.Plane(new THREE.Vector3( 0, 0, 1), -100),
+  front: new THREE.Plane(new THREE.Vector3( 0, 0,-1), -100),
+};
+let bounds = {minX:-20, maxX:20, minZ:-11, maxZ:11, minY:-4, maxY:10};
+const state = { smart:false, walls:{left:false, right:false, back:false, front:false}, measure:false };
+let modelMats = [];
+let capMesh = null;
+
+const _rotM = new THREE.Matrix4();
+function syncPlanes(){
+  _rotM.makeRotationFromQuaternion(roomGroup.quaternion);
+  ceilPlane.normal.copy(ceilLocal.normal); ceilPlane.constant = ceilLocal.constant;
+  ceilPlane.applyMatrix4(_rotM);
+  for (const k of Object.keys(wallLocals)){
+    wallPlanes[k].normal.copy(wallLocals[k].normal);
+    wallPlanes[k].constant = wallLocals[k].constant;
+    wallPlanes[k].applyMatrix4(_rotM);
+  }
+}
+
+function applyCuts() {
+  const planes = [ceilPlane];
+  if (state.smart) {
+    planes.push(smartPlane);
+  } else {
+    for (const k of Object.keys(state.walls)) if (state.walls[k]) planes.push(wallPlanes[k]);
+  }
+  for (const m of modelMats) m.clippingPlanes = planes;
+}
+window.__applyCuts = applyCuts;
+
+// ── LEVEL DIALS ──
+const LV_KEY = 'scan3d_level';
+const DEG = Math.PI/180;
+const dials = { p: document.getElementById('lp'), r: document.getElementById('lr'), s: document.getElementById('ls') };
+const dialVals = { p:0, r:0, s:0 };
+function applyLevel(){
+  roomGroup.rotation.order = 'YXZ';            // spin first, then tilts
+  roomGroup.rotation.set(dialVals.p*DEG, dialVals.s*DEG, dialVals.r*DEG);
+  document.getElementById('lv-p').textContent = (dialVals.p>0?'+':'') + dialVals.p.toFixed(1) + '°';
+  document.getElementById('lv-r').textContent = (dialVals.r>0?'+':'') + dialVals.r.toFixed(1) + '°';
+  document.getElementById('lv-s').textContent = (dialVals.s>0?'+':'') + dialVals.s.toFixed(1) + '°';
+  try { localStorage.setItem(LV_KEY, JSON.stringify(dialVals)); } catch(_){}
+  syncPlanes(); applyCuts();
+}
+for (const k of ['p','r','s']) dials[k].addEventListener('input', (ev) => {
+  dialVals[k] = ev.target.value / 10;          // slider tenths of a degree
+  applyLevel();
+});
+document.getElementById('lvl-zero').addEventListener('click', () => {
+  dialVals.p = dialVals.r = dialVals.s = 0;
+  dials.p.value = dials.r.value = dials.s.value = 0;
+  applyLevel();
+});
+try { const sv = JSON.parse(localStorage.getItem(LV_KEY) || 'null');
+  if (sv && typeof sv.p === 'number') { Object.assign(dialVals, sv); dials.p.value = sv.p*10; dials.r.value = sv.r*10; dials.s.value = sv.s*10; }
+} catch(_){}
+
+// ceiling slider
+const slider = document.getElementById('cut');
+const cutval = document.getElementById('cutval');
+slider.addEventListener('input', () => {
+  const t = slider.value / 100;
+  const yh = bounds.minY + t * (bounds.maxY - bounds.minY);
+  ceilLocal.constant = yh;
+  cutval.textContent = Math.round(t * 100) + '%';
+  syncPlanes(); applyCuts();
+});
+
+// smart view
+const btns = { smart: document.getElementById('b-smart') };
+btns.smart.addEventListener('click', () => {
+  state.smart = !state.smart;
+  btns.smart.classList.toggle('on', state.smart);
+  if (state.smart) for (const k of ['left','right','back','front']) { state.walls[k] = false; }
+  applyCuts();
+});
+document.getElementById('b-reset').addEventListener('click', () => {
+  controls.target.set(0, sizeY*0.25, 0);
+  controls.update();
+});
+
+const WKEY = {c1:'left', c2:'right', c3:'back', c4:'front'};
+const WVAL = {c1:'l1v', c2:'l2v', c3:'l3v', c4:'l4v'};
+const wDepth = {left:0, right:0, back:0, front:0};
+// ROOM = density-trimmed bounds (junk/outliers excluded) — walls live HERE, not at bbox extremes
+// Bounds the CROP wall sliders work against. Optional ?room=minX,minZ,maxX,maxZ in model units
+// (after the model is centred on the origin). Default = the loaded model's own bounding box.
+const ROOM_P = (PARAMS.get('room') || '').split(',').map(Number);
+const ROOM = (ROOM_P.length === 4 && ROOM_P.every(Number.isFinite))
+  ? {minX: ROOM_P[0], maxX: ROOM_P[2], minZ: ROOM_P[1], maxZ: ROOM_P[3]} : null;
+function updateWallPlanes(){
+  const R = ROOM || bounds; const rx = R.maxX - R.minX, rz = R.maxZ - R.minZ;
+  wallLocals.left.constant  = -(R.minX + wDepth.left * rx);
+  wallLocals.right.constant = (R.maxX - wDepth.right * rx);
+  wallLocals.back.constant  = -(R.minZ + wDepth.back * rz);
+  wallLocals.front.constant = (R.maxZ - wDepth.front * rz);
+}
+for (const id of ['c1','c2','c3','c4']) {
+  document.getElementById(id).addEventListener('input', (ev) => {
+    const k = WKEY[id];
+    wDepth[k] = ev.target.value / 100;
+    state.walls[k] = wDepth[k] > 0.001;
+    document.getElementById(WVAL[id]).textContent = Math.round(wDepth[k]*100) + '%';
+    if (state.smart) { state.smart = false; btns.smart.classList.remove('on'); }
+    updateWallPlanes(); syncPlanes(); applyCuts();
+  });
+}
+document.getElementById('xray').addEventListener('input', (ev) => {
+  const t = ev.target.value / 100;
+  document.getElementById('xv').textContent = Math.round(t*100) + '%';
+  for (const m of modelMats) { m.transparent = true; m.opacity = 1 - t*0.8; m.depthWrite = t < 0.3; m.needsUpdate = true; }
+});
+window.__walls = state;
+
+// ── MEASURE TOOL ──
+const IPU_KEY = 'scan3d_ipu';
+const CEIL_IN = 96;                       // EST scale assumes 8ft ceiling until calibrated
+let inchesPerUnit = CEIL_IN / 16.09;
+let ipuCalibrated = false;
+try { const sv = parseFloat(localStorage.getItem(IPU_KEY));
+  if (sv > 0.5 && sv < 30) { inchesPerUnit = sv; ipuCalibrated = true; }
+} catch(_){}
+
+const msrGroup = new THREE.Group(); scene.add(msrGroup);
+const msrPts = [];
+const chip = document.getElementById('chip');
+const chipBig = document.getElementById('chip-big');
+const chipSub = document.getElementById('chip-sub');
+const chipActions = document.getElementById('chip-actions');
+const calbox = document.getElementById('calbox');
+const calin = document.getElementById('calin');
+let lastSpanU = 0;
+
+function fmtDist(u){
+  const inch = u * inchesPerUnit;
+  let ft = Math.floor(inch / 12), inn = Math.round(inch - ft*12);
+  if (inn === 12) { ft += 1; inn = 0; }
+  return ft > 0 ? (ft + ' ft ' + inn + ' in') : (inn + ' in');
+}
+function msrUI(){
+  if (!state.measure) { chip.style.display = 'none'; return; }
+  chip.style.display = 'block';
+  calbox.style.display = 'none';
+  if (msrPts.length === 0){ chipBig.textContent = '📏 POINT 1'; chipSub.textContent = 'tap any surface to drop the first point'; chipActions.style.display='none'; }
+  else if (msrPts.length === 1){ chipBig.textContent = '📏 POINT 2'; chipSub.textContent = 'tap the second point — across a counter, along a wall'; chipActions.style.display='none'; }
+  else {
+    chipBig.textContent = '≈ ' + fmtDist(lastSpanU) + (ipuCalibrated ? '' : '  (est)');
+    chipSub.textContent = ipuCalibrated ? 'calibrated scale ✓ — CLEAR to measure again' : 'estimate (assumes 8ft ceiling) — CALIBRATE with one tape measurement';
+    chipActions.style.display = 'flex';
+  }
+}
+function clearMsr(){
+  for (const o of msrGroup.children) { o.geometry?.dispose?.(); o.material?.dispose?.(); }
+  msrGroup.clear(); msrPts.length = 0; lastSpanU = 0; msrUI();
+}
+function markerAt(p){
+  const m = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 12),
+    new THREE.MeshBasicMaterial({color:0xe4c877, depthTest:false}));
+  m.renderOrder = 999; m.position.copy(p); msrGroup.add(m);
+}
+function drawLine(a, b){
+  const g = new THREE.BufferGeometry().setFromPoints([a, b]);
+  const l = new THREE.Line(g, new THREE.LineBasicMaterial({color:0xe4c877, depthTest:false}));
+  l.renderOrder = 999; msrGroup.add(l);
+}
+const rayM = new THREE.Raycaster();
+function msrPlace(clientX, clientY){
+  const rect = renderer.domElement.getBoundingClientRect();
+  const nx = ((clientX - rect.left) / rect.width) * 2 - 1;
+  const ny = -((clientY - rect.top) / rect.height) * 2 + 1;
+  rayM.setFromCamera(new THREE.Vector2(nx, ny), camera);
+  const hits = rayM.intersectObject(roomGroup, true);
+  if (!hits.length) { flashHint('no surface there — aim at the room'); return; }
+  const p = hits[0].point.clone();
+  msrPts.push(p);
+  markerAt(p);
+  if (msrPts.length === 2){
+    lastSpanU = msrPts[0].distanceTo(msrPts[1]);
+    drawLine(msrPts[0], msrPts[1]);
+  } else if (msrPts.length > 2){ clearMsr(); msrPts.push(p); markerAt(p); }
+  msrUI();
+}
+window.__measure = {
+  get on(){ return state.measure; },
+  get spanU(){ return lastSpanU; },
+  get ipu(){ return inchesPerUnit; },
+  place: msrPlace, clear: clearMsr,
+  calibrate(inches){ if (lastSpanU > 0.2 && inches > 6 && inches < 600){ inchesPerUnit = inches / lastSpanU; ipuCalibrated = true; try{ localStorage.setItem(IPU_KEY, String(inchesPerUnit)); }catch(_){ } msrUI(); flashHint('SCALE SET ✓ ' + fmtDist(lastSpanU)); } }
+};
+document.getElementById('msrBtn').addEventListener('click', () => {
+  state.measure = !state.measure;
+  document.getElementById('msrBtn').classList.toggle('on', state.measure);
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('open'));
+  if (state.measure){ clearMsr(); flashHint('MEASURE ON — tap two points'); }
+  else clearMsr();
+  msrUI();
+});
+document.getElementById('chip-clr').addEventListener('click', clearMsr);
+document.getElementById('chip-cal').addEventListener('click', () => { calbox.style.display='block'; calin.focus(); });
+document.getElementById('cal-x').addEventListener('click', () => { calbox.style.display='none'; });
+document.getElementById('cal-set').addEventListener('click', () => {
+  const v = parseFloat(calin.value);
+  if (!isFinite(v)) { flashHint('enter inches, e.g. 25.5'); return; }
+  window.__measure.calibrate(v);
+  calbox.style.display='none';
+});
+
+const _lm = document.getElementById('loadmsg');
+let _tries = 0;
+const MODEL = PARAMS.get('glb') || 'scan.glb';
+if (_t) { var _tb = document.getElementById('title'); if (_tb) _tb.textContent = _t; }
+function loadModel() {
+new GLTFLoader().load(MODEL, (g) => {
+  const model = g.scene;
+  const box = new THREE.Box3().setFromObject(model);
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+  model.position.sub(center);
+  roomGroup.add(model);
+  // ── CEILING CAP (scan barely captured the ceiling — 6% coverage) ──
+  // Clean drywall-finish plane at the scan's own ceiling height. Lives in roomGroup so
+  // LEVEL dials rotate it with the room; carries the same ceiling cut as the model so
+  // the CROP drawer's CEILING slider still opens the dollhouse.
+  const capGeo = new THREE.PlaneGeometry(Math.max(size.x, 1) * 1.02, Math.max(size.z, 1) * 1.02);
+  capGeo.rotateX(-Math.PI / 2);                      // face DOWN into the room
+  const capMat = new THREE.MeshBasicMaterial({
+    color: 0xd9d6cf, side: THREE.DoubleSide,
+    clippingPlanes: [ceilPlane],
+  });
+  capMesh = new THREE.Mesh(capGeo, capMat);
+  capMesh.position.set(0, box.max.y - center.y - 0.15, 0);   // model-centered frame
+  capMesh.renderOrder = 1;
+  roomGroup.add(capMesh);
+  const capEdge = new THREE.LineSegments(
+    new THREE.EdgesGeometry(capGeo),
+    new THREE.LineBasicMaterial({ color: 0xb9b3a6, clippingPlanes: [ceilPlane] })
+  );
+  capEdge.position.copy(capMesh.position);
+  roomGroup.add(capEdge);
+  roomGroup.updateMatrixWorld(true);
+  const box2 = new THREE.Box3().setFromObject(roomGroup);
+  bounds = {minX:box2.min.x, maxX:box2.max.x, minZ:box2.min.z, maxZ:box2.max.z, minY:box2.min.y, maxY:box2.max.y};
+
+  updateWallPlanes();
+  applyLevel();          // also syncs planes + applies cuts (restores saved truing)
+
+  model.traverse((o) => {
+    if (o.isMesh) {
+      // UNLIT: photo texture carries the room's real lighting — 3D lights wash it out
+      const map = o.material.map;
+      if (map) { map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4; }
+      o.material = new THREE.MeshBasicMaterial({ map, side: THREE.DoubleSide });
+      modelMats.push(o.material);
+    }
+  });
+
+  // ── v77m texture audit — oversized-for-GPU atlases render WHITE on phones ──
+  try {
+    const maxTex = renderer.capabilities.maxTextureSize || 4096;
+    const seen = new Map(); let over = 0, nMaps = 0;
+    for (const m of modelMats) {
+      const img = m.map && m.map.image;
+      if (!img || !img.width) continue;
+      nMaps++;
+      const key = img.width + 'x' + img.height;
+      seen.set(key, (seen.get(key) || 0) + 1);
+      if (img.width > maxTex || img.height > maxTex) {
+        over++;
+        const s = maxTex / Math.max(img.width, img.height);
+        const c = document.createElement('canvas');
+        c.width = Math.floor(img.width * s); c.height = Math.floor(img.height * s);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        m.map.image = c; m.map.needsUpdate = true;
+      }
+    }
+    window.__diag.texAudit = 'GPU max tex ' + maxTex + 'px · meshes ' + modelMats.length + ' · mapped ' + nMaps + ' · atlas ' + ([...seen.keys()].join(' + ') || 'NONE');
+    if (over) window.__diag.texAudit += ' · downscaled ' + over;
+  } catch (e) { window.__diag.texAudit = 'audit failed: ' + e.message; }
+  applyCuts();
+
+  sizeY = size.y;
+  const csx = Math.max(size.x, 1), csy = Math.max(size.y, 1), csz = Math.max(size.z, 1);
+  // views derive from live bounds; default = standing at eye height looking across the room
+  deriveViews();
+  const dv = VIEWS.room;
+  camera.position.set(dv.pos[0], dv.pos[1], dv.pos[2]);
+  controls.target.set(dv.tgt[0], dv.tgt[1], dv.tgt[2]);
+  controls.update();
+  window.__vantage = 'set:' + Math.round(camera.position.x) + ',' + Math.round(camera.position.y) + ',' + Math.round(camera.position.z);
+  try { slider.dispatchEvent(new Event('input')); } catch (_) {}
+  if (_lm) _lm.remove();
+  document.getElementById('hint').textContent = 'loaded ✓ spin · zoom · CROP / LEVEL / MEASURE below';
+  // ── v77m paint receipt — proves whether the room reached the framebuffer ──
+  setTimeout(() => {
+    try {
+      const inf = renderer.info.render;
+      const lost = renderer.getContext().isContextLost();
+      const line = 'paint: ' + inf.calls + ' draws · ' + (inf.triangles || 0).toLocaleString() + ' tris' + (lost ? ' · CONTEXT LOST' : '');
+      const eb = document.getElementById('diagchip');
+      if ((inf.triangles || 0) > 0) {
+        eb.style.display = 'block';
+        eb.style.color = '#9fe6a0';
+        eb.textContent = 'RENDER ✓ ' + (inf.triangles || 0).toLocaleString() + ' tris · ' + window.__diag.texAudit;
+        setTimeout(() => { eb.style.display = 'none'; }, 8000);
+      }
+      if ((inf.triangles || 0) === 0) {
+        renderer.localClippingEnabled = false;
+        for (const m of modelMats) m.clippingPlanes = null;
+        renderer.render(scene, camera);
+        const inf2 = renderer.info.render;
+        if ((inf2.triangles || 0) > 0) {
+          window.__diag.recovered = 'clipping was hiding the room; cuts disabled';
+          if (eb) { eb.style.display = 'block'; eb.textContent = '⚠ room was clipped out — cuts disabled, room restored'; }
+        } else if (eb) {
+          eb.style.display = 'block';
+          eb.textContent = line + ' · still empty · ' + window.__diag.texAudit;
+        }
+      }
+      console.log('[v77m]', line, '|', window.__diag.texAudit, '|', window.__diag.recovered);
+    } catch (e) { console.log('[v77m] diag failed', e); }
+  }, 2500);
+}, (ev) => { if (_lm && ev.total) _lm.textContent = 'LOADING MODEL… ' + Math.round(ev.loaded / ev.total * 100) + '%' + (_tries ? ' (retry ' + _tries + ')' : ''); }, (e) => {
+  reportLoadError(e);
+  document.title = 'LDERR: ' + String(e).slice(0, 100);
+  if (_tries < 3) { _tries++; if (_lm) _lm.textContent = 'CONNECTION HICCUP — RETRYING…'; setTimeout(loadModel, 1500); }
+  else err('load failed: ' + e.message + ' — pass ?glb=<model url> or place scan.glb next to this page');
+});
+}
+loadModel();
+
+// SMART plane follows camera azimuth every frame
+const _v = new THREE.Vector3();
+renderer.setAnimationLoop(() => {
+  controls.update();
+  if (state.smart) {
+    camera.getWorldPosition(_v);
+    _v.y = 0;
+    if (_v.lengthSq() > 1e-6) {
+      _v.normalize().negate();           // normal points from camera side toward far side
+      smartPlane.normal.copy(_v);
+      smartPlane.constant = 0;           // cut through room center: keeps the far half
+    }
+  }
+  renderer.render(scene, camera);
+});
+
+// ── TAPS: measure points (measure mode) / double-tap pivot (normal mode) ──
+let lastTap = 0, downX = 0, downY = 0;
+renderer.domElement.addEventListener('pointerdown', (e) => { downX = e.clientX; downY = e.clientY; });
+renderer.domElement.addEventListener('pointerup', (e) => {
+  if (Math.abs(e.clientX - downX) > 10 || Math.abs(e.clientY - downY) > 10) return;  // was a drag
+  if (state.measure) { msrPlace(e.clientX, e.clientY); return; }
+  const now = Date.now();
+  if (now - lastTap < 350) { // double-tap
+    const rect = renderer.domElement.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    rayM.setFromCamera(new THREE.Vector2(nx, ny), camera);
+    const hits = rayM.intersectObject(roomGroup, true);
+    if (hits.length) {
+      controls.target.copy(hits[0].point);
+      controls.update();
+      hudFlash('PIVOT SET ✓');
+    }
+  }
+  lastTap = now;
+});
+let _hudT = null;
+function flashHint(msg){ hudFlash(msg); }
+function hudFlash(msg) {
+  const s = document.getElementById('hint');
+  s.textContent = msg;
+  clearTimeout(_hudT);
+  _hudT = setTimeout(() => { s.textContent = 'spin · zoom · CROP / LEVEL / MEASURE below'; }, 2000);
+}
+
+// ── PERSPECTIVES (derived from LIVE room bounds — survives any model swap) ──
+// After load, bounds = {minX,maxX,minZ,maxZ,minY,maxY} of the centered model.
+let VIEWS = {
+  room:    { pos: [0.8, 2.6, -1.5],   tgt: [0.8, 0.9, 7.5] },
+  corner:  { pos: [-12, 3.9, 6.5],    tgt: [2, 0.9, -4] },
+  top:     { pos: [0.5, 24, 0.02],    tgt: [0.5, 0, 0] },
+  stove:   { pos: [0.8, 2.6, -1],     tgt: [0.8, 0.8, 8] },
+  sink:    { pos: [-2.5, 2.6, -1.5],  tgt: [6, 0.8, 0] },
+};
+function deriveViews(){
+  // requires bounds set + model centered at origin
+  if (!bounds) return;
+  const cx = (bounds.minX + bounds.maxX) / 2;   // room-mass center x
+  const cz = (bounds.minZ + bounds.maxZ) / 2;
+  const spanZ = bounds.maxZ - bounds.minZ;
+  VIEWS = {
+    room:   { pos: [cx, 2.6, cz - spanZ*0.28], tgt: [cx, 0.9, cz + spanZ*0.3] },  // standing, looking across room
+    corner: { pos: [bounds.minX - 4, 3.9, cz + 4], tgt: [cx, 0.9, cz - 2] },       // outside corner look-in
+    top:    { pos: [cx, 24, 0.02], tgt: [cx, 0, 0] },                              // dollhouse
+    stove:  { pos: [cx, 2.6, cz - spanZ*0.3], tgt: [cx, 0.8, bounds.maxZ] },       // face the range wall (z+)
+    sink:   { pos: [cx - 3, 2.6, cz - 2], tgt: [bounds.maxX, 0.8, cz] },           // face sink/window wall (x+)
+  };
+}
+function goView(k){
+  const v = VIEWS[k]; if (!v) return;
+  camera.position.set(v.pos[0], v.pos[1], v.pos[2]);
+  controls.target.set(v.tgt[0], v.tgt[1], v.tgt[2]);
+  controls.update();
+  hudFlash('VIEW: ' + k.toUpperCase() + ' ✓');
+}
+window.__goView = goView;
+document.getElementById('v-room').addEventListener('click', () => goView('room'));
+document.getElementById('v-corner').addEventListener('click', () => goView('corner'));
+document.getElementById('v-top').addEventListener('click', () => goView('top'));
+document.getElementById('v-stove').addEventListener('click', () => goView('stove'));
+document.getElementById('v-sink').addEventListener('click', () => goView('sink'));
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+</script>
+<div id="secnote" style="position:fixed;left:8px;bottom:8px;max-width:78vw;background:#140d04;border:1px solid #8b6914;color:#e0b15e;font:11px/1.5 monospace;padding:9px 26px 9px 10px;border-radius:8px;z-index:70;opacity:.95">
+NOTE — an earlier build of this viewer could crash or hard-restart some flagship phones; the mechanism is not identified yet (see ISSUES.md). This is the reduced-stability build: no antialiasing, 1× pixel ratio, smaller textures, no automatic reload.<button onclick="document.getElementById('secnote').remove()" style="position:absolute;top:3px;right:5px;background:none;border:none;color:#e0b15e;font-size:13px;padding:0">&#10005;</button>
+</div>
+</body>
+</html>
