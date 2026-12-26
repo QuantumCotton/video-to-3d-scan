@@ -7,6 +7,7 @@ set -u
 RUN="${RUN:-$HOME/scan}"
 LOG=$RUN/logs/pipeline.log
 CT="${CT:-openmvs}"
+MESH_FLAGS="${MESH_FLAGS:--d 4 --target-face-num 900000 --remove-spurious 50}"
 mkdir -p "$RUN/scene" "$RUN/logs"
 touch "$LOG"
 log(){ echo "[$(date '+%m-%d %H:%M:%S')] $*" | tee -a "$LOG"; }
@@ -38,9 +39,16 @@ if [ ! -s $RUN/scene/scene_dense.mvs ]; then
   log "S1: scene_dense.mvs written"
 fi
 
-mark_stage "S2-delaunay"
+mark_stage "S2-mesh"
 if [ ! -s $RUN/scene/scene_mesh.ply ]; then
-  log "S2: ReconstructMesh is not run by this script and scene_mesh.ply is missing — run it by hand (README section 3)"
+  # The flags are the ones our reference run used by hand (pipeline/README.md, section 3). Run with no flags, the
+  # tool exited after about 3 minutes on a 31 GB machine without an error line in the log. This is the stage that
+  # needs the most memory (up to 39.9 GB on our scan). Override with MESH_FLAGS="...".
+  log "S2: ReconstructMesh ($MESH_FLAGS)"
+  mvs ReconstructMesh scene_dense.mvs -o scene_mesh.ply $MESH_FLAGS >>$LOG 2>&1
+  rc=$?
+  [ -s $RUN/scene/scene_mesh.ply ] || { log "FATAL: S2 mesh failed (rc=$rc)"; exit 1; }
+  log "S2: scene_mesh.ply written ($(du -h $RUN/scene/scene_mesh.ply | cut -f1))"
 fi
 
 mark_stage "S3-refine"

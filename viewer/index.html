@@ -5,9 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <script>
-/* Optional URL params: ?glb=<model url or path>  ?title=<heading>  ?room=minX,minZ,maxX,maxZ (crop-wall bounds, model units) */
+/* Optional URL params: ?glb=<model url or path>  ?title=<heading>  ?room=minX,minZ,maxX,maxZ (crop-wall bounds, model units)  ?ipu=<inches per model unit> (a known scale) */
 var PARAMS = new URLSearchParams(location.search);
 var _t = PARAMS.get('title');
+var MODEL = PARAMS.get('glb') || 'scan.glb';   // the model this page shows; saved settings are keyed to it, never shared
 if (_t) { document.title = _t + ' — 3D'; }
 </script>
 <title>3D Scan Viewer</title>
@@ -256,7 +257,7 @@ function applyCuts() {
 window.__applyCuts = applyCuts;
 
 // ── LEVEL DIALS ──
-const LV_KEY = 'scan3d_level';
+const LV_KEY = 'scan3d_level:' + MODEL;       // truing belongs to this model — never inherited from another
 const DEG = Math.PI/180;
 const dials = { p: document.getElementById('lp'), r: document.getElementById('lr'), s: document.getElementById('ls') };
 const dialVals = { p:0, r:0, s:0 };
@@ -340,12 +341,14 @@ document.getElementById('xray').addEventListener('input', (ev) => {
 window.__walls = state;
 
 // ── MEASURE TOOL ──
-const IPU_KEY = 'scan3d_ipu';
-const CEIL_IN = 96;                       // EST scale assumes 8ft ceiling until calibrated
-let inchesPerUnit = CEIL_IN / 16.09;
+const IPU_KEY = 'scan3d_ipu:' + MODEL;                     // the scale belongs to THIS model — never inherited
+const CEIL_IN = 96;                       // EST scale assumes an 8ft ceiling until calibrated
+let inchesPerUnit = CEIL_IN / 8;          // placeholder; the model's own height sets the estimate when it loads
 let ipuCalibrated = false;
-try { const sv = parseFloat(localStorage.getItem(IPU_KEY));
+try { const sv = parseFloat(PARAMS.get('ipu'));           // ?ipu=<inches per model unit> supplies a known scale
   if (sv > 0.5 && sv < 30) { inchesPerUnit = sv; ipuCalibrated = true; }
+  else { const st = parseFloat(localStorage.getItem(IPU_KEY));
+         if (st > 0.5 && st < 30) { inchesPerUnit = st; ipuCalibrated = true; } }
 } catch(_){}
 
 const msrGroup = new THREE.Group(); scene.add(msrGroup);
@@ -391,14 +394,26 @@ function drawLine(a, b){
   l.renderOrder = 999; msrGroup.add(l);
 }
 const rayM = new THREE.Raycaster();
+// The first hit the eye can actually see: not the ceiling cap (a lid, not a surface), and not a part of the room
+// that a wall or ceiling cut has clipped away — otherwise a measurement lands on hidden geometry.
+function visibleHit(hits){
+  for (const h of hits){
+    if (h.object.userData.lid) continue;
+    const planes = h.object.material && h.object.material.clippingPlanes;
+    let shown = true;
+    if (planes) for (const pl of planes) if (pl && pl.distanceToPoint(h.point) < 0) { shown = false; break; }
+    if (shown) return h;
+  }
+  return null;
+}
 function msrPlace(clientX, clientY){
   const rect = renderer.domElement.getBoundingClientRect();
   const nx = ((clientX - rect.left) / rect.width) * 2 - 1;
   const ny = -((clientY - rect.top) / rect.height) * 2 + 1;
   rayM.setFromCamera(new THREE.Vector2(nx, ny), camera);
-  const hits = rayM.intersectObject(roomGroup, true);
-  if (!hits.length) { flashHint('no surface there — aim at the room'); return; }
-  const p = hits[0].point.clone();
+  const hit = visibleHit(rayM.intersectObject(roomGroup, true));
+  if (!hit) { flashHint('no visible surface there — aim at the room'); return; }
+  const p = hit.point.clone();
   msrPts.push(p);
   markerAt(p);
   if (msrPts.length === 2){
@@ -434,7 +449,7 @@ document.getElementById('cal-set').addEventListener('click', () => {
 
 const _lm = document.getElementById('loadmsg');
 let _tries = 0;
-const MODEL = PARAMS.get('glb') || 'scan.glb';
+// MODEL is declared with the measure tool above
 if (_t) { var _tb = document.getElementById('title'); if (_tb) _tb.textContent = _t; }
 function loadModel() {
 new GLTFLoader().load(MODEL, (g) => {
@@ -457,12 +472,14 @@ new GLTFLoader().load(MODEL, (g) => {
   capMesh = new THREE.Mesh(capGeo, capMat);
   capMesh.position.set(0, box.max.y - center.y - 0.15, 0);   // model-centered frame
   capMesh.renderOrder = 1;
+  capMesh.userData.lid = true;                         // measure taps skip it: a lid, not a scanned surface
   roomGroup.add(capMesh);
   const capEdge = new THREE.LineSegments(
     new THREE.EdgesGeometry(capGeo),
     new THREE.LineBasicMaterial({ color: 0xb9b3a6, clippingPlanes: [ceilPlane] })
   );
   capEdge.position.copy(capMesh.position);
+  capEdge.userData.lid = true;
   roomGroup.add(capEdge);
   roomGroup.updateMatrixWorld(true);
   const box2 = new THREE.Box3().setFromObject(roomGroup);
@@ -506,6 +523,7 @@ new GLTFLoader().load(MODEL, (g) => {
   applyCuts();
 
   sizeY = size.y;
+  if (!ipuCalibrated) inchesPerUnit = CEIL_IN / Math.max(0.5, size.y);   // the estimate is an 8ft ceiling in THIS model's units
   const csx = Math.max(size.x, 1), csy = Math.max(size.y, 1), csz = Math.max(size.z, 1);
   // views derive from live bounds; default = standing at eye height looking across the room
   deriveViews();
@@ -518,12 +536,18 @@ new GLTFLoader().load(MODEL, (g) => {
   if (_lm) _lm.remove();
   document.getElementById('hint').textContent = 'loaded ✓ spin · zoom · CROP / LEVEL / MEASURE below';
   // ── v77m paint receipt — proves whether the room reached the framebuffer ──
-  setTimeout(() => {
+  // The frame counter reads zero whenever no frame has finished: one still in progress on a slow device, or a tab
+  // that is not visible, where the animation loop does not run at all. So when it reads zero, draw one frame now —
+  // with the cuts exactly as they are — and judge that, before ever concluding that the cuts hid the room.
+  let _zeroReads = 0;
+  const paintReceipt = () => {
     try {
       const inf = renderer.info.render;
       const lost = renderer.getContext().isContextLost();
-      const line = 'paint: ' + inf.calls + ' draws · ' + (inf.triangles || 0).toLocaleString() + ' tris' + (lost ? ' · CONTEXT LOST' : '');
       const eb = document.getElementById('diagchip');
+      if ((inf.triangles || 0) === 0 && !lost && ++_zeroReads < 3) { setTimeout(paintReceipt, 1500); return; }
+      if ((inf.triangles || 0) === 0 && !lost) renderer.render(scene, camera);
+      const line = 'paint: ' + inf.calls + ' draws · ' + (inf.triangles || 0).toLocaleString() + ' tris' + (lost ? ' · CONTEXT LOST' : '');
       if ((inf.triangles || 0) > 0) {
         eb.style.display = 'block';
         eb.style.color = '#9fe6a0';
@@ -545,7 +569,8 @@ new GLTFLoader().load(MODEL, (g) => {
       }
       console.log('[v77m]', line, '|', window.__diag.texAudit, '|', window.__diag.recovered);
     } catch (e) { console.log('[v77m] diag failed', e); }
-  }, 2500);
+  };
+  setTimeout(paintReceipt, 2500);
 }, (ev) => { if (_lm && ev.total) _lm.textContent = 'LOADING MODEL… ' + Math.round(ev.loaded / ev.total * 100) + '%' + (_tries ? ' (retry ' + _tries + ')' : ''); }, (e) => {
   reportLoadError(e);
   document.title = 'LDERR: ' + String(e).slice(0, 100);
@@ -583,9 +608,9 @@ renderer.domElement.addEventListener('pointerup', (e) => {
     const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     const ny = -((e.clientY - rect.top) / rect.height) * 2 + 1;
     rayM.setFromCamera(new THREE.Vector2(nx, ny), camera);
-    const hits = rayM.intersectObject(roomGroup, true);
-    if (hits.length) {
-      controls.target.copy(hits[0].point);
+    const hit = visibleHit(rayM.intersectObject(roomGroup, true));
+    if (hit) {
+      controls.target.copy(hit.point);
       controls.update();
       hudFlash('PIVOT SET ✓');
     }
@@ -611,17 +636,20 @@ let VIEWS = {
   sink:    { pos: [-2.5, 2.6, -1.5],  tgt: [6, 0.8, 0] },
 };
 function deriveViews(){
-  // requires bounds set + model centered at origin
+  // requires bounds set + model centered at origin.
+  // Every offset is a share of THIS model's own size — no number carried over from another model.
   if (!bounds) return;
-  const cx = (bounds.minX + bounds.maxX) / 2;   // room-mass center x
+  const cx = (bounds.minX + bounds.maxX) / 2;
   const cz = (bounds.minZ + bounds.maxZ) / 2;
-  const spanZ = bounds.maxZ - bounds.minZ;
+  const spanX = Math.max(0.5, bounds.maxX - bounds.minX), spanZ = Math.max(0.5, bounds.maxZ - bounds.minZ);
+  const h = Math.max(0.5, bounds.maxY - bounds.minY), y0 = bounds.minY;
+  const eye = y0 + h * 0.40, look = y0 + h * 0.16, low = y0 + h * 0.13;
   VIEWS = {
-    room:   { pos: [cx, 2.6, cz - spanZ*0.28], tgt: [cx, 0.9, cz + spanZ*0.3] },  // standing, looking across room
-    corner: { pos: [bounds.minX - 4, 3.9, cz + 4], tgt: [cx, 0.9, cz - 2] },       // outside corner look-in
-    top:    { pos: [cx, 24, 0.02], tgt: [cx, 0, 0] },                              // dollhouse
-    stove:  { pos: [cx, 2.6, cz - spanZ*0.3], tgt: [cx, 0.8, bounds.maxZ] },       // face the range wall (z+)
-    sink:   { pos: [cx - 3, 2.6, cz - 2], tgt: [bounds.maxX, 0.8, cz] },           // face sink/window wall (x+)
+    room:   { pos: [cx, eye, cz - spanZ*0.28], tgt: [cx, look, cz + spanZ*0.3] },          // standing, looking across room
+    corner: { pos: [bounds.minX - spanX*0.16, y0 + h*0.62, cz + spanZ*0.16], tgt: [cx, look, cz - spanZ*0.08] },  // outside corner look-in
+    top:    { pos: [cx, y0 + h*3.3, 0.01], tgt: [cx, y0, 0] },                              // dollhouse
+    stove:  { pos: [cx, eye, cz - spanZ*0.3], tgt: [cx, low, bounds.maxZ] },               // face the range wall (z+)
+    sink:   { pos: [cx - spanX*0.12, eye, cz - spanZ*0.08], tgt: [bounds.maxX, low, cz] }, // face sink/window wall (x+)
   };
 }
 function goView(k){

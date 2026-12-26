@@ -4,17 +4,24 @@ Turn a phone walk-around of a space into a navigable 3D model (GLB) and open it 
 
 **Status: works end to end — with problems we have not been able to solve. See [ISSUES.md](ISSUES.md). Help wanted.**
 
-**Update:** the reconstruction code is now in `pipeline/`, with the log and the measured result of our latest run.
-The model our viewer ships turned out to be scrambled by two bugs in our own converter. The bugs are fixed and covered
-by a file-level test (ISSUES.md, issue 2) — the fix is verified by reading the output back, and has not yet been confirmed
-by eye. Issues 1 and 3 are still open.
+**Update:** the converter has been rewritten and the viewer repaired — details in [ISSUES.md](ISSUES.md).
+
+- `pipeline/glb_build2.py` now reads the newest textured mesh, stands the model on its ground, drops what lies beneath
+  it, crops far fragments, centres the model and writes a correctly aligned GLB. A test builds a synthetic scene and
+  checks the whole of that end to end (`tools/check_converter.py`). `tools/render_room.py` draws a model with no
+  browser, so a result can be looked at.
+- The viewer keeps each model's scale to itself, measures only the surface you can see, and no longer switches its
+  own cut tools off when the page loads in a hidden tab.
+- `pipeline/runner.sh` now has the mesh step it was missing.
+- What a corrected export of our reference scan shows: upright, centred, recognisable as the outside of a house —
+  and still rough, because of the capture (ISSUES.md, issue 2). Issues 1 and 3 are open.
 
 ## What is here
 
 | Folder | What it is |
 |---|---|
-| `viewer/` | Self-contained WebGL viewer (three.js r160, no build step). Orbit / zoom, crop walls, X-ray, ceiling cut for a dollhouse view, level dials, tap-to-measure with tape calibration, preset views. Loads any GLB. |
-| `tools/` | GLB surgery and diagnostics: phone-weight decimation, normals baking, UV checks, offline renders, headless render proof, and a connectivity check for the converter. |
+| `viewer/` | Self-contained WebGL viewer (three.js r160, no build step). Orbit / zoom, crop walls, X-ray, ceiling cut for a dollhouse view, level dials, tap-to-measure with tape calibration (scale stored per model), preset views. Loads any GLB. |
+| `tools/` | GLB surgery and diagnostics: phone-weight decimation, normals baking, UV checks, offline renders, headless render proof; `tidy_glb.py` (repair an existing GLB), `render_room.py` (draw a model with no browser), `uv_pick.py` (measure how the texture coordinates must be read), `check_converter.py` (the converter's test). |
 | `pipeline/` | Reconstruction, as it ran: the OpenMVS Dockerfile, the stage runner, its watchdog, a status feed, the PLY→GLB converters, and the run log of our reference scan. Start at `pipeline/README.md`. |
 | `docs/` | Pipeline, capture guide, phone weight gates, viewer hardening. |
 

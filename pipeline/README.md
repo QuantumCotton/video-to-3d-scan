@@ -27,7 +27,7 @@ Paths and scan-specific names are made generic. Two bugs in the PLY→GLB conver
 | `watchdog.sh` | restarts a stalled or dead run from its checkpoint |
 | `status_push.sh` | writes a status JSON every 45 seconds |
 | `glb_build.py` | PLY → GLB, single atlas (the earlier version) |
-| `glb_build2.py` | PLY → GLB, one primitive per atlas tile (what we used) |
+| `glb_build2.py` | PLY → GLB, one primitive per atlas tile — levels, stands on its ground, drops what lies beneath it, crops, centres (what we use) |
 | `logs/` | the log of our latest run, and what its result measured — see [logs/README.md](logs/README.md) |
 
 ## 1. Build the image
@@ -71,12 +71,13 @@ It starts the container if needed (`--shm-size=8g`, workspace mounted at `/data`
 |---|---|---|
 | S0 | `InterfaceCOLMAP -i /data/scene -o scene.mvs --image-folder /data/images` | `scene.mvs` |
 | S1 | `DensifyPointCloud scene.mvs --resolution-level 2 -o scene_dense.mvs` | `scene_dense.mvs`, `scene_dense.ply` |
-| S2 | `ReconstructMesh` — **not run by this script**, see below | `scene_mesh.ply` |
+| S2 | `ReconstructMesh scene_dense.mvs -o scene_mesh.ply -d 4 --target-face-num 900000 --remove-spurious 50` (flags can be overridden with `MESH_FLAGS`) | `scene_mesh.ply` |
 | S3 | `RefineMesh -i scene_dense.mvs -m scene_mesh.ply -o scene_refined.mvs --resolution-level 2 --max-face-area 16` | `scene_refined.ply` |
 | S4 | `TextureMesh -i scene_dense.mvs -m scene_refined.ply -o scene_textured.ply --resolution-level 1` | `scene_textured.ply` + atlas images |
 
-**The mesh step is missing from `runner.sh`.** As published, S2 only prints a message when `scene/scene_mesh.ply` is absent,
-and S3 then fails for lack of it. We ran it by hand:
+**The mesh step was missing from `runner.sh` when we first published this.** Our reference run did it by hand, with exactly
+the command in the table. It is now stage S2 of the script — syntax-checked, but not yet run end to end from the script.
+By hand it is:
 
 ```bash
 docker exec -w /data/scene openmvs /usr/local/bin/OpenMVS/ReconstructMesh \
@@ -116,10 +117,20 @@ schedule it. And a silent stage is not a dead stage: texturing prints nothing fo
 SCAN_DIR=~/scan python3 glb_build2.py
 ```
 
-Reads `scene/scene_textured_small.ply`, or `scene/scene_textured.ply`, scales each atlas down to 2048 px, levels the
-floor, and writes four GLBs: `scan_c1-pairs.glb`, `scan_c2-pairs-flip.glb`, `scan_c3-trans.glb`, `scan_c4-trans-flip.glb`.
-OpenMVS does not state which UV convention it wrote, so all four readings are produced and the right one is picked by eye
-(the pairs reading with V flipped is the one that has been right for us). Needs numpy and Pillow.
+Reads the newest `*textured*.ply` in `scene/` (a fixed file name used to make it skip a re-run's `scene_textured_v2.ply`),
+scales each atlas down to 2048 px, and then levels the model, stands it on its ground, drops what lies beneath the
+ground and far-away fragments, centres it, and writes one GLB — `scan.glb` by default — with one primitive per atlas
+tile and every chunk 4-byte aligned. Needs numpy and Pillow.
+
+The ground is the busiest horizontal level of the model. Everything beneath it is dropped: nothing real is there, and
+on our reference scan it was 16.9% of the mesh — a second surface the reconstruction had placed under the patio.
+The top is cut only where a real ceiling is found, meaning a horizontal level carrying at least a quarter of the
+ground's triangles, so an outdoor scene keeps its upper walls. A room whose ceiling carries more detail than its floor
+comes out upside down — `--no-upright` is for that. `--keep-all` drops nothing.
+
+Texture coordinates are read as (u, 1−v) for each corner. That reading is measured, not guessed: `tools/uv_pick.py`
+scores every possible reading against the atlas itself, and this one puts 0.00% of our triangles on the atlas border
+colour, against 4.06–4.44% for the alternatives.
 
 **Two bugs are fixed in this copy, each marked by a comment on the line:**
 
@@ -129,15 +140,28 @@ OpenMVS does not state which UV convention it wrote, so all four readings are pr
 2. *Texture tile.* Triangles were assigned to their atlas tile through the wrong index, so most were drawn in the wrong
    tile and about 40% of them twice.
 
-`python3 tools/check_converter.py pipeline/glb_build2.py` reproduces both failures and the fix. On our two real scans the
-fixed converter emits 100% of the input triangles, each exactly once, in the right tile. The model our viewer site serves
-was built by the broken converter and measures 89.5% long-edge triangles; the same mesh through this one measures 0.0%
-(`logs/last-run-result.txt`).
+`python3 tools/check_converter.py pipeline/glb_build2.py` does two things.
 
-That is a check on the wiring, done by reading the file back. It is not a visual check: loaded in the viewer, a fixed file
-opens without an error but has not yet been seen to render as a clean room (ISSUES.md, issue 2, "Not done").
+It reproduces both failures and the fix on a real scan. On our two real scans the fixed converter emits 100% of the input
+triangles, each exactly once, in the right tile. The model our viewer site serves was built by the broken converter and
+measures 89.5% long-edge triangles; the same mesh through this one measures 0.0% (`logs/last-run-result.txt`).
 
-`glb_build.py` is the earlier single-atlas version. It had bug 1 and carries the same fix.
+And it builds a small synthetic scene — a closed box stored upside down, plus three things no real scene has: a fragment
+far to one side, a second surface beneath the floor and a scrap above the ceiling — runs the converter on it as a program
+and checks the result end to end: the right input file, the ground at the bottom, the three scraps dropped, the room
+centred, every corner's texture coordinate. It also checks that `--keep-all` and `--no-upright` do what they say, and that
+a copy of the scene with its ceiling removed is not cut at the top. Pass `--glb <file>` instead to check one existing GLB.
+
+**It has been looked at, not only read back.** `tools/render_room.py` draws a GLB with no browser, and the corrected
+export of our reference scan was also loaded in a real browser. It stands on its ground, is centred, and shows the outside
+of a house with its patio and a row of windows. Our reference capture turned out to be of a yard, not of a room, and it is
+rough: in the view from above about 15–20% of the picture is convincing scene and 30–35% stretched reconstruction sheets
+(ISSUES.md, issue 2).
+
+`tools/tidy_glb.py <in.glb> <out.glb>` applies the same levelling, ground, crop and centring to a GLB that already exists.
+
+`glb_build.py` is the earlier single-atlas version. It had bug 1, carries the same fix, and takes the newest textured
+mesh as its input.
 
 ## Not included
 

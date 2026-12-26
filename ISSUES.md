@@ -1,7 +1,7 @@
 # Open issues — help wanted
 
-Three problems. The cause of #2 is found and fixed in this repository — the wiring is verified by reading the files
-back, not yet by eye. #1 and #3 are open.
+Three problems. #2 is fixed, and has now been looked at as well as our capture allows — what that showed is written under
+it. #1 and #3 are open.
 Facts only; what we do not know is stated as not known.
 
 ## 1. The viewer hard-reboots a flagship Android phone — HIGH, open
@@ -33,7 +33,7 @@ Also relevant: the oldest version of this viewer called `location.reload()` auto
 
 **Model file:** not in the repo (private property). It can be shared privately with anyone seriously digging in.
 
-## 2. Exports from the mesh-to-GLB converter were garbage — MEDIUM, cause found and fixed
+## 2. Exports from the mesh-to-GLB converter were garbage — MEDIUM, fixed
 
 **Symptom as we first described it:** exports from our own converter (`pipeline/glb_build2.py`, PLY → glTF) came out with
 broken triangle indexing — triangles with edges as long as the whole model ("spike soup"), which no viewer fix repairs.
@@ -71,18 +71,37 @@ same mesh gives exactly 783,740 triangles and 0.0% long edges. Numbers: `pipelin
 
 **Fixed in:** `pipeline/glb_build2.py` and `pipeline/glb_build.py`, each changed line carries a comment.
 
-**Not done / not known — read this before trusting the fix:**
-- **Geometry is verified by reading the GLB back, not by eye.** A fixed file loads in `viewer/index.html` without an
-  error, but the screenshot we captured (software rendering, the viewer's default view) does not show a clean room — it
-  shows torn strips. We have not established whether that is the viewing angle, the viewer's wall and ceiling crop, the
-  UV reading, or the mesh itself. Until someone looks at a proper render, treat this as "wiring corrected", nothing more.
-- Exports still carry **no normals** — in a PBR viewer they render as flat, broken bands (workaround: `tools/bake_normals.py`, or unlit materials as this viewer uses).
-- The UV orientation is one of four candidates, picked by eye. It has never been validated on a correctly wired mesh,
-  because every export up to now was scrambled.
-- The model files our viewer pages load are still the broken exports. They are not in the repo (private property).
-  Rebuilding them with the fixed converter is the next step on our side.
+**Done since the cause was found**
 
-**Wanted:** a review of the two fixes, a look at a fixed export in a real viewer, and a known-good way to get normals and UV orientation without guessing.
+- *Looked at.* A corrected export (670,441 triangles) was drawn with `tools/render_room.py` and loaded in a real browser
+  (the viewer's own receipt read `RENDER ✓ 670,443 tris`). It stands on its ground, is centred, and shows the outside of
+  a house with a patio and a row of windows. Our reference capture is of a yard, not of a room.
+- *Converter rewritten.* It reads the newest textured mesh (a fixed file name made it skip a re-run's
+  `scene_textured_v2.ply`), stands the model on its ground, drops what lies beneath the ground (about a sixth of our
+  reference mesh — a second surface the reconstruction had placed under the patio), crops far-away fragments, centres
+  the model and writes a 4-byte-aligned GLB with one primitive per atlas tile. `tools/check_converter.py` now also
+  builds a synthetic scene and checks the whole of that end to end; `tools/tidy_glb.py` repairs a GLB that already exists.
+- *UV orientation measured*, no longer picked by eye: `tools/uv_pick.py` — 0.00% of triangles land on the atlas border
+  colour for (u, 1−v) per corner, against 4.06–4.44% for the alternatives.
+- *Viewer.* Scale is stored per model (it was one value shared by every model), measuring takes the first surface in
+  sight (it measured through walls), and the render check draws a frame itself instead of switching the cut tools off
+  when the page loads in a hidden tab.
+- *Runner.* `ReconstructMesh` is now a stage of `pipeline/runner.sh` (syntax-checked, not yet run from the script).
+
+**Still not done / not known**
+
+- **The capture is now the limit.** In the view from above of the corrected export, about 15–20% of the picture is
+  convincing scene and 30–35% stretched "sail" sheets that leaked out through openings; the ground is reconstructed over
+  only about a fifth of the area the model spans. No converter or viewer change repairs that — it needs a better capture.
+- Exports carry **no normals** — in a PBR viewer they render as flat, broken bands (workaround: `tools/bake_normals.py`,
+  or unlit materials as this viewer uses).
+- The ground test assumes the ground is the busiest horizontal level of the model, and has been tried on one real scan.
+  A room whose ceiling carries more detail than its floor comes out upside down (`--no-upright`).
+- Metric scale is not in the file: the viewer starts from an assumed ceiling height and needs one known measurement
+  (`CALIBRATE`) to be right.
+
+**Wanted:** a known-good way to get normals without guessing; the ground and ceiling rules tried on other people's scans;
+and anything that helps with #1 and #3.
 
 ## 3. Decimation smears textures across UV seams — LOW, open
 

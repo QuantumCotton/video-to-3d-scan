@@ -5,7 +5,7 @@ Header-driven PLY parse, RANSAC floor leveling, per-corner UV expansion with
 exact dedupe, 4-reading atlas color-bin gate, phone-weight GLB with POSITION
 min/max. Run AFTER geometry: /usr/bin/python3 glb_build.py
 """
-import numpy as np, struct, json, os, sys, io
+import numpy as np, struct, json, os, sys, io, glob
 from PIL import Image
 
 RUN = os.environ.get('SCAN_DIR', '.')   # workspace that holds scene/
@@ -182,9 +182,9 @@ def write_glb(V, F, UV, atlas_jpg_bytes, path, uv_bits=12):
 
 if __name__ == '__main__':
     ply = None
-    for cand in ['scene_textured.ply','scene_textured.ply']:
-        p = os.path.join(SCENE, cand)
-        if os.path.exists(p): ply = p; break
+    # take the NEWEST textured mesh: a later run may add scene_textured_v2.ply next to scene_textured.ply
+    found = sorted(glob.glob(os.path.join(SCENE, '*textured*.ply')), key=os.path.getmtime)
+    if found: ply = found[-1]
     if not ply: print('no textured PLY yet'); sys.exit(1)
     print('parsing', ply)
     mesh = parse_ply(ply)
